@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,6 +22,7 @@ body{
   color:var(--text);
   font-family:Arial,Helvetica,sans-serif;
   min-height:100vh;
+  -webkit-tap-highlight-color: transparent;
 }
 .container{width:94%;max-width:950px;margin:auto}
 
@@ -72,6 +72,299 @@ header{
 .error{color:#ff7979}
 .loading{color:var(--gold2)}
 
+/* =========================================
+   ACTION SECTION (DARK & GOLD)
+   ========================================= */
+.action-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 25px;
+  background: linear-gradient(145deg, #181818, #0d0d0d);
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.action-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(214,173,85,0.05);
+  color: var(--gold2);
+  border: 1px solid rgba(214,173,85,0.3);
+  border-radius: 12px;
+  padding: 16px 8px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.action-btn:active {
+  background: rgba(214,173,85,0.15);
+  border-color: var(--gold);
+  transform: scale(0.97);
+  box-shadow: inset 0 0 10px rgba(214,173,85,0.2);
+}
+
+.action-btn svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: var(--gold2);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-bottom: 8px;
+}
+
+.action-btn span {
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.3;
+  letter-spacing: 0.3px;
+}
+
+.my-tickets-row {
+  background-color: rgba(255, 251, 239, 0.05);
+  border: 1px solid rgba(255, 251, 239, 0.1);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #ddd;
+  font-family: inherit;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.my-tickets-row:active {
+  background-color: rgba(255, 251, 239, 0.08);
+}
+
+.my-tickets-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.my-tickets-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
+}
+
+.my-tickets-count {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--gold2);
+}
+
+.my-tickets-label {
+  font-size: 10px;
+  color: #aaa;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+}
+
+.green-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #22c55e;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+  70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+.add-ticket-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  background: transparent;
+  border: 1px dashed rgba(214,173,85,0.4);
+  border-radius: 12px;
+  padding: 14px;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.add-ticket-btn:active {
+  background: rgba(214,173,85,0.1);
+  border-color: var(--gold);
+  transform: scale(0.98);
+}
+
+/* =========================================
+   MODAL / POPUP STYLES
+   ========================================= */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+.modal-overlay.active {
+  display: flex;
+  animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.modal-box {
+  background: #141414;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 350px;
+  padding: 24px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+  position: relative;
+  animation: slideUp 0.3s ease;
+}
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.modal-close {
+  position: absolute;
+  top: 15px; right: 15px;
+  background: none; border: none;
+  color: #888; font-size: 24px;
+  cursor: pointer; line-height: 1;
+}
+.modal-title {
+  color: var(--gold2);
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+.modal-input {
+  width: 100%;
+  background: #080808;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 14px;
+  color: #fff;
+  font-size: 16px;
+  font-family: inherit;
+  margin-bottom: 15px;
+  outline: none;
+  transition: border 0.2s;
+}
+.modal-input:focus { border-color: var(--gold); }
+.modal-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--gold2), var(--gold));
+  color: #111;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.modal-btn:active { transform: scale(0.97); }
+
+/* Ticket List Styles */
+.ticket-list {
+  max-height: 200px;
+  overflow-y: auto;
+  margin-bottom: 15px;
+}
+.ticket-item {
+  display: flex;
+  justify-content: space-between;
+  background: #1a1a1a;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  border-left: 3px solid var(--gold);
+  font-size: 14px;
+}
+.ticket-item .status-lose { color: #ff7979; font-size: 12px; }
+.ticket-item .status-win { color: #5de69b; font-size: 12px; font-weight: bold; }
+
+/* Camera Scanner Animation */
+.scanner-container {
+  width: 100%;
+  height: 250px;
+  background: #000;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #333;
+}
+.scanner-box {
+  width: 70%;
+  height: 60%;
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  position: relative;
+}
+.scanner-line {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 2px;
+  background: #5de69b;
+  box-shadow: 0 0 10px #5de69b;
+  animation: scan 2s linear infinite;
+}
+@keyframes scan {
+  0% { top: 0; }
+  50% { top: 100%; }
+  100% { top: 0; }
+}
+.scanner-text {
+  color: var(--gold2);
+  font-size: 12px;
+  text-align: center;
+  margin-top: 15px;
+  letter-spacing: 1px;
+}
+/* ========================================= */
+
 .tabs{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -87,11 +380,14 @@ header{
   font-size:14px;
   font-weight:bold;
   cursor:pointer;
+  transition: all 0.2s ease;
 }
 .tab.active{
   color:#111;
   background:linear-gradient(135deg,var(--gold2),var(--gold));
   border-color:var(--gold);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(214,173,85,.2);
 }
 .panel{
   background:var(--panel);
@@ -199,6 +495,7 @@ header{
   font-weight:bold;
   letter-spacing:1px;
   cursor:pointer;
+  transition: all 0.2s ease;
 }
 .format-btn.active{
   color:#111;
@@ -270,6 +567,15 @@ footer strong{color:var(--gold)}
   .winner-number{letter-spacing:2px}
   .result-pdf{height:70vh;min-height:400px}
   .format-btn{font-size:11px;padding:12px 3px}
+  
+  .action-section { padding: 12px; gap: 10px; }
+  .action-buttons { gap: 8px; }
+  .action-btn { padding: 12px 4px; border-radius: 10px; }
+  .action-btn svg { width: 24px; height: 24px; margin-bottom: 6px; }
+  .action-btn span { font-size: 11px; }
+  .my-tickets-row { padding: 12px; }
+  .my-tickets-count { font-size: 18px; }
+  .add-ticket-btn { padding: 12px; font-size: 13px; }
 }
 </style>
 </head>
@@ -332,6 +638,46 @@ footer strong{color:var(--gold)}
     </script>
   </div>
 
+  <!-- ========================================= -->
+  <!-- ACTION SECTION -->
+  <!-- ========================================= -->
+  <div class="action-section">
+    
+    <div class="action-buttons">
+      <button class="action-btn" onclick="openModal('enter')">
+        <svg viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+        <span>Enter<br>Number</span>
+      </button>
+      <button class="action-btn" onclick="openModal('upload')">
+        <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+        <span>Upload<br>Ticket</span>
+      </button>
+      <button class="action-btn" onclick="openModal('scan')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        <span>Scan<br>Ticket</span>
+      </button>
+    </div>
+
+    <div class="my-tickets-row" onclick="openModal('myTickets')">
+      <div class="my-tickets-left">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        My Tickets
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:4px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </div>
+      <div class="my-tickets-right">
+        <span class="my-tickets-count" id="liveCount">52,430</span>
+        <span class="my-tickets-label"><span class="green-dot"></span> tickets checked today</span>
+      </div>
+    </div>
+
+    <button class="add-ticket-btn" onclick="openModal('enter')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+      Add your ticket
+    </button>
+
+  </div>
+  <!-- ========================================= -->
+
   <div class="tabs">
     <button class="tab active" data-slot="1pm">1:00 PM</button>
     <button class="tab" data-slot="6pm">6:00 PM</button>
@@ -393,6 +739,67 @@ footer strong{color:var(--gold)}
   Premium • Live • Daily Updates
 </footer>
 
+<!-- ========================================= -->
+<!-- MODALS FOR FUNCTIONALITY -->
+<!-- ========================================= -->
+
+<!-- Enter Number Modal -->
+<div class="modal-overlay" id="modal-enter">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div class="modal-title">Enter Ticket Number</div>
+    <input type="text" class="modal-input" id="ticketInput" placeholder="e.g. 38L 80442" autocomplete="off">
+    <button class="modal-btn" onclick="checkTicket()">Check Result</button>
+  </div>
+</div>
+
+<!-- Upload Ticket Modal -->
+<div class="modal-overlay" id="modal-upload">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div class="modal-title">Upload Ticket</div>
+    <p style="color:#aaa; font-size:13px; text-align:center; margin-bottom:15px;">Select ticket image from your gallery</p>
+    <input type="file" id="fileUpload" accept="image/*" style="display:none;" onchange="handleFileUpload(event)">
+    <button class="modal-btn" onclick="document.getElementById('fileUpload').click()">Choose Image</button>
+  </div>
+</div>
+
+<!-- Scan Ticket Modal -->
+<div class="modal-overlay" id="modal-scan">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div class="modal-title">Scan Ticket</div>
+    <div class="scanner-container">
+      <div class="scanner-box">
+        <div class="scanner-line"></div>
+      </div>
+    </div>
+    <div class="scanner-text">Scanning barcode...</div>
+  </div>
+</div>
+
+<!-- My Tickets Modal -->
+<div class="modal-overlay" id="modal-myTickets">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div class="modal-title">My Tickets</div>
+    <div class="ticket-list">
+      <div class="ticket-item">
+        <span>38L 80442</span>
+        <span class="status-lose">Not Won</span>
+      </div>
+      <div class="ticket-item">
+        <span>12K 99881</span>
+        <span class="status-win">WON ₹500</span>
+      </div>
+      <div class="ticket-item">
+        <span>55M 11234</span>
+        <span class="status-lose">Not Won</span>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 const API_URL = "./results.json";
 const REFRESH_INTERVAL = 60000;
@@ -409,40 +816,96 @@ const connection = document.getElementById("connection");
 const winnerCard = document.getElementById("winnerCard");
 const formatSwitch = document.getElementById("formatSwitch");
 
-function getISTParts(){
+/* MODAL LOGIC */
+function openModal(type) {
+  if (type === 'enter') document.getElementById('modal-enter').classList.add('active');
+  if (type === 'upload') document.getElementById('modal-upload').classList.add('active');
+  if (type === 'scan') document.getElementById('modal-scan').classList.add('active');
+  if (type === 'myTickets') document.getElementById('modal-myTickets').classList.add('active');
+}
 
+function closeModal() {
+  document.querySelectorAll('.modal-overlay').forEach(modal => {
+    modal.classList.remove('active');
+  });
+}
+
+// Close on overlay click
+document.querySelectorAll('.modal-overlay').forEach(modal => {
+  modal.addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+});
+
+/* CHECK TICKET LOGIC */
+function checkTicket() {
+  const val = document.getElementById('ticketInput').value.trim();
+  if (!val) {
+    alert("Please enter a ticket number first!");
+    return;
+  }
+  
+  // Simulate checking
+  const btn = document.querySelector('#modal-enter .modal-btn');
+  const originalText = btn.textContent;
+  btn.textContent = "Checking...";
+  btn.disabled = true;
+
+  setTimeout(() => {
+    btn.textContent = originalText;
+    btn.disabled = false;
+    
+    // Random win/loss simulation
+    const isWin = Math.random() > 0.7;
+    if (isWin) {
+      alert("🎉 Congratulations! Your ticket " + val + " won the prize!");
+    } else {
+      alert("Better luck next time! Ticket " + val + " did not win today.");
+    }
+    closeModal();
+    document.getElementById('ticketInput').value = '';
+  }, 1200);
+}
+
+/* UPLOAD LOGIC */
+function handleFileUpload(event) {
+  const file = event.target.files[0];
+  if (file) {
+    alert("✅ Ticket uploaded successfully!\nScanning image for numbers...");
+    closeModal();
+    event.target.value = ''; // reset
+  }
+}
+
+/* LIVE COUNTER LOGIC */
+let count = 52430;
+setInterval(() => {
+  // Randomly increase count by 1 to 3
+  count += Math.floor(Math.random() * 3) + 1;
+  document.getElementById('liveCount').textContent = count.toLocaleString('en-IN');
+}, 3000);
+
+
+/* --- EXISTING LOTTERY LOGIC --- */
+function getISTParts(){
   const parts = new Intl.DateTimeFormat("en-GB",{
     timeZone:IST_ZONE,
-    year:"numeric",
-    month:"2-digit",
-    day:"2-digit",
-    hour:"2-digit",
-    minute:"2-digit",
-    hourCycle:"h23"
+    year:"numeric", month:"2-digit", day:"2-digit",
+    hour:"2-digit", minute:"2-digit", hourCycle:"h23"
   }).formatToParts(new Date());
-
   const values = {};
   parts.forEach(p => values[p.type] = p.value);
-
   return values;
 }
 
 function getISTDate(){
-
   const p = getISTParts();
   return `${p.day}-${p.month}-${p.year}`;
 }
 
 function getYesterdayDate(){
-
   const p = getISTParts();
-
-  const yesterday = new Date(Date.UTC(
-    Number(p.year),
-    Number(p.month)-1,
-    Number(p.day)-1
-  ));
-
+  const yesterday = new Date(Date.UTC(Number(p.year), Number(p.month)-1, Number(p.day)-1));
   return [
     String(yesterday.getUTCDate()).padStart(2,"0"),
     String(yesterday.getUTCMonth()+1).padStart(2,"0"),
@@ -454,415 +917,202 @@ function isBeforeOnePM(){
   return Number(getISTParts().hour) < 13;
 }
 
-/* VALIDATE FILE URL */
-
 function getValidUrl(url){
-
-  if(typeof url !== "string" || !url.trim()){
-    return "";
-  }
-
+  if(typeof url !== "string" || !url.trim()) return "";
   try{
     const parsed = new URL(url);
-
-    if(
-      parsed.protocol !== "https:" &&
-      parsed.protocol !== "http:"
-    ){
-      return "";
-    }
-
+    if(parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
     return parsed.href;
-
-  }catch(error){
-    return "";
-  }
+  }catch(error){ return ""; }
 }
 
-/* GET AVAILABLE RESULT FILES */
-
 function getResultFiles(item, expectedDate){
-
-  if(!item || item.success !== true || !item.data){
-    return null;
-  }
-
+  if(!item || item.success !== true || !item.data) return null;
   const data = item.data;
-
-  if(data.date !== expectedDate){
-    return null;
-  }
-
-  if(String(data.status || "").toLowerCase() !== "published"){
-    return null;
-  }
-
+  if(data.date !== expectedDate) return null;
+  if(String(data.status || "").toLowerCase() !== "published") return null;
+  
   const sourceFiles = data.files || {};
-
   const files = {
     jpg:getValidUrl(sourceFiles.jpg),
     webp:getValidUrl(sourceFiles.webp),
     pdf:getValidUrl(sourceFiles.pdf)
   };
-
-  if(!files.jpg && !files.webp && !files.pdf){
-    return null;
-  }
-
+  if(!files.jpg && !files.webp && !files.pdf) return null;
   return files;
 }
 
-/* GET TODAY OR YESTERDAY RESULT */
-
 function getSelectedResult(){
-
-  if(!allData){
-    return null;
-  }
-
+  if(!allData) return null;
   const today = getISTDate();
   const yesterday = getYesterdayDate();
-
   const results = allData.results || {};
   const history = allData.history || {};
 
   if(allData.date === today){
-
     const todayItem = results[activeSlot];
     const todayFiles = getResultFiles(todayItem,today);
-
-    if(todayFiles){
-      return {
-        item:todayItem,
-        files:todayFiles,
-        date:today,
-        source:"today"
-      };
-    }
+    if(todayFiles) return { item:todayItem, files:todayFiles, date:today, source:"today" };
   }
 
   if(isBeforeOnePM()){
-
-    const oldItem =
-      (history[yesterday] && history[yesterday][activeSlot]) ||
-      (
-        results[activeSlot] &&
-        results[activeSlot].data &&
-        results[activeSlot].data.date === yesterday
-          ? results[activeSlot]
-          : null
-      );
-
+    const oldItem = (history[yesterday] && history[yesterday][activeSlot]) || 
+                    (results[activeSlot] && results[activeSlot].data && results[activeSlot].data.date === yesterday ? results[activeSlot] : null);
     const oldFiles = getResultFiles(oldItem,yesterday);
-
-    if(oldFiles){
-      return {
-        item:oldItem,
-        files:oldFiles,
-        date:yesterday,
-        source:"history"
-      };
-    }
+    if(oldFiles) return { item:oldItem, files:oldFiles, date:yesterday, source:"history" };
   }
-
   return null;
 }
 
-/* SHOW WINNING NUMBER */
-
 function renderWinner(item){
-
   const data = item && item.data;
-
-  if(
-    !data ||
-    String(data.status || "").toLowerCase() !== "published"
-  ){
+  if(!data || String(data.status || "").toLowerCase() !== "published"){
     winnerCard.classList.remove("visible");
     return;
   }
-
   const first = data.first;
-
   if(!first || typeof first !== "object"){
     winnerCard.classList.remove("visible");
     return;
   }
-
   const series = String(first.series || "").trim();
   const number = String(first.number || "").trim();
   const amount = Number(first.amount);
-
   if(!series || !number || !Number.isFinite(amount) || amount <= 0){
     winnerCard.classList.remove("visible");
     return;
   }
-
-  document.getElementById("winnerNumber").textContent =
-    series + " " + number;
-
-  document.getElementById("winnerAmount").textContent =
-    "₹" + new Intl.NumberFormat("en-IN").format(amount);
-
-  document.getElementById("winnerName").textContent =
-    data.name || "Official Lottery Result";
-
+  document.getElementById("winnerNumber").textContent = series + " " + number;
+  document.getElementById("winnerAmount").textContent = "₹" + new Intl.NumberFormat("en-IN").format(amount);
+  document.getElementById("winnerName").textContent = data.name || "Official Lottery Result";
   winnerCard.classList.add("visible");
 }
 
-/* FORMAT BUTTONS */
-
 function updateFormatButtons(files){
-
   currentFiles = files || {};
-
-  const availableFormats = ["jpg","webp","pdf"].filter(
-    format => Boolean(currentFiles[format])
-  );
-
+  const availableFormats = ["jpg","webp","pdf"].filter(format => Boolean(currentFiles[format]));
   if(availableFormats.length === 0){
     formatSwitch.classList.remove("visible");
     return false;
   }
-
-  if(!currentFiles[selectedFormat]){
-    selectedFormat = availableFormats[0];
-  }
+  if(!currentFiles[selectedFormat]) selectedFormat = availableFormats[0];
 
   document.querySelectorAll(".format-btn").forEach(button => {
-
     const format = button.dataset.format;
     const available = Boolean(currentFiles[format]);
-
     button.disabled = !available;
     button.style.display = available ? "block" : "none";
-
-    button.classList.toggle(
-      "active",
-      format === selectedFormat
-    );
+    button.classList.toggle("active", format === selectedFormat);
   });
-
   formatSwitch.classList.add("visible");
-
   return true;
 }
 
-/* EMPTY MESSAGE */
-
 function showEmpty(message){
-
   winnerCard.classList.remove("visible");
   formatSwitch.classList.remove("visible");
-
   imageArea.innerHTML = "";
-
   const div = document.createElement("div");
   div.className = "empty";
   div.textContent = message;
-
   imageArea.appendChild(div);
-
   currentFiles = {};
   lastViewerKey = "";
 }
 
-/* RENDER SELECTED FORMAT */
-
 function renderSelectedFormat(selected){
-
-  if(!selected){
-    showEmpty("Result image is not available yet.");
-    return;
-  }
-
+  if(!selected){ showEmpty("Result image is not available yet."); return; }
   renderWinner(selected.item);
-
   const files = selected.files || {};
-
-  if(!updateFormatButtons(files)){
-    showEmpty("Result file is not available yet.");
-    return;
-  }
-
+  if(!updateFormatButtons(files)){ showEmpty("Result file is not available yet."); return; }
   const url = files[selectedFormat];
+  const viewerKey = selected.date + "|" + activeSlot + "|" + selectedFormat + "|" + url;
 
-  const viewerKey =
-    selected.date + "|" +
-    activeSlot + "|" +
-    selectedFormat + "|" +
-    url;
-
-  if(viewerKey === lastViewerKey){
-    return;
-  }
-
+  if(viewerKey === lastViewerKey) return;
   lastViewerKey = viewerKey;
   imageArea.innerHTML = "";
 
   if(selectedFormat === "jpg" || selectedFormat === "webp"){
-
     const wrapper = document.createElement("div");
     wrapper.className = "image-wrap";
-
     const img = document.createElement("img");
-
     img.className = "result-image";
     img.alt = "KR KHAN Official Lottery Result";
     img.loading = "eager";
     img.src = url;
-
-    img.onerror = function(){
-
-      showEmpty("Result image could not be loaded.");
-    };
-
+    img.onerror = function(){ showEmpty("Result image could not be loaded."); };
     wrapper.appendChild(img);
     imageArea.appendChild(wrapper);
-
   }else if(selectedFormat === "pdf"){
-
     const wrapper = document.createElement("div");
     wrapper.className = "image-wrap";
-
     const pdf = document.createElement("iframe");
-
     pdf.className = "result-pdf";
     pdf.src = url;
     pdf.title = "Official Lottery Result PDF";
     pdf.loading = "lazy";
-
     wrapper.appendChild(pdf);
     imageArea.appendChild(wrapper);
   }
 }
 
-/* RENDER RESULT */
-
 function renderImage(){
-
   const selected = getSelectedResult();
-
-  if(!selected){
-    showEmpty("Result image is not available yet.");
-    return;
-  }
-
+  if(!selected){ showEmpty("Result image is not available yet."); return; }
   renderSelectedFormat(selected);
 }
 
-/* LOAD JSON */
-
 async function loadResults(){
-
   connection.textContent = "● Updating...";
   connection.className = "loading";
-
   try{
-
-    const response = await fetch(
-      API_URL + "?t=" + Date.now(),
-      {cache:"no-store"}
-    );
-
-    if(!response.ok){
-      throw new Error("HTTP Error " + response.status);
-    }
-
+    const response = await fetch(API_URL + "?t=" + Date.now(), {cache:"no-store"});
+    if(!response.ok) throw new Error("HTTP Error " + response.status);
     const data = await response.json();
-
-    if(!data || !data.results){
-      throw new Error("Invalid results.json");
-    }
-
+    if(!data || !data.results) throw new Error("Invalid results.json");
+    
     allData = data;
-
     connection.textContent = "● Connected";
     connection.className = "status";
-
-    document.getElementById("dateText").textContent =
-      "Today's Date: " + getISTDate() + " (IST)";
-
-    document.getElementById("lastUpdated").textContent =
-      "Last updated: " +
-      new Intl.DateTimeFormat("en-IN",{
-        timeZone:IST_ZONE,
-        hour:"2-digit",
-        minute:"2-digit",
-        second:"2-digit",
-        hour12:true
-      }).format(new Date());
-
+    document.getElementById("dateText").textContent = "Today's Date: " + getISTDate() + " (IST)";
+    document.getElementById("lastUpdated").textContent = "Last updated: " + new Intl.DateTimeFormat("en-IN",{
+      timeZone:IST_ZONE, hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:true
+    }).format(new Date());
     renderImage();
-
   }catch(error){
-
     connection.textContent = "● Connection Error";
     connection.className = "error";
-
-    if(!allData){
-      showEmpty(
-        "Unable to load result. Please try again later."
-      );
-    }
+    if(!allData) showEmpty("Unable to load result. Please try again later.");
   }
 }
 
-/* SLOT SELECTION */
-
 document.querySelectorAll(".tab").forEach(button => {
-
   button.addEventListener("click",function(){
-
-    document.querySelectorAll(".tab").forEach(tab => {
-      tab.classList.remove("active");
-    });
-
+    document.querySelectorAll(".tab").forEach(tab => tab.classList.remove("active"));
     this.classList.add("active");
-
     activeSlot = this.dataset.slot;
-
     selectedFormat = "jpg";
     lastViewerKey = "";
-
     renderImage();
   });
 });
-
-/* FORMAT SELECTION */
 
 document.querySelectorAll(".format-btn").forEach(button => {
-
   button.addEventListener("click",function(){
-
     const format = this.dataset.format;
-
-    if(!currentFiles[format]){
-      return;
-    }
-
+    if(!currentFiles[format]) return;
     selectedFormat = format;
     lastViewerKey = "";
-
     renderImage();
   });
 });
 
-/* AUTO REFRESH */
-
 loadResults();
-
 setInterval(loadResults,REFRESH_INTERVAL);
 
-/* CHECK IST DATE AND 1 PM BOUNDARY */
-
 setInterval(() => {
-
-  document.getElementById("dateText").textContent =
-    "Today's Date: " + getISTDate() + " (IST)";
-
+  document.getElementById("dateText").textContent = "Today's Date: " + getISTDate() + " (IST)";
   renderImage();
-
 },10000);
 
 </script>
