@@ -4,247 +4,394 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#172033">
-
+<meta name="theme-color" content="#080808">
 <title>KR KHAN - Royal Results</title>
 
 <style>
-:root{
- --gold:#c99a32;
- --ink:#172033;
- --muted:#64748b;
- --bg:#f4f6fb;
- --line:#e7eaf0;
- --white:#fff;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-*{box-sizing:border-box}
-body{
- margin:0;
- background:var(--bg);
- color:var(--ink);
- font-family:Arial,sans-serif;
+
+:root {
+  --red: #e50914;
+  --bg: #080808;
+  --card: #151515;
+  --border: #292929;
+  --text: #ffffff;
+  --muted: #a5a5a5;
 }
-header{
- background:#fff;
- padding:16px;
- border-bottom:1px solid var(--line);
- display:flex;
- align-items:center;
- justify-content:space-between;
- position:sticky;
- top:0;
- z-index:10;
- box-shadow:0 3px 15px #00000008;
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
 }
-.logo{
- font-size:21px;
- font-weight:900;
- color:#bd8b20;
+
+header {
+  background: #101010;
+  border-bottom: 1px solid var(--border);
+  padding: 18px 14px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
-.logo small{
- display:block;
- font-size:10px;
- letter-spacing:3px;
- color:var(--muted);
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1px;
 }
-button,select{cursor:pointer;font-weight:700}
-button{border:0;transition:.2s}
-button:active{transform:scale(.97)}
-.header-btn{
- background:var(--ink);
- color:white;
- padding:11px 15px;
- border-radius:9px;
+
+.logo span {
+  color: var(--red);
 }
-.container{
- max-width:900px;
- margin:auto;
- padding:17px;
+
+.tagline {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+  letter-spacing: 2px;
 }
-.hero{
- background:linear-gradient(120deg,#fff,#fff8e7);
- border:1px solid #f0dfb5;
- border-radius:18px;
- padding:25px 15px;
- text-align:center;
- margin-bottom:17px;
+
+.container {
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+  padding: 16px;
 }
-.hero h1{
- margin:0;
- color:#a87917;
- font-size:27px;
+
+.top-title {
+  text-align: center;
+  margin: 12px 0 20px;
 }
-.hero p{
- color:var(--muted);
- font-size:13px;
+
+.top-title h1 {
+  font-size: 23px;
+  font-weight: 800;
 }
-.card{
- background:white;
- border:1px solid var(--line);
- border-radius:15px;
- padding:17px;
- margin-bottom:16px;
- box-shadow:0 5px 20px #17203308;
+
+.top-title p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 6px;
 }
-.section-title{
- font-size:17px;
- font-weight:800;
- margin:0 0 15px;
+
+.controls {
+  background: var(--card);
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 15px;
 }
-.tabs{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:9px;
+
+.controls label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 7px;
 }
-.tab{
- padding:14px 5px;
- border-radius:10px;
- color:white;
- background:#2563eb;
+
+select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 7px;
+  border: 1px solid #383838;
+  background: #090909;
+  color: white;
+  font-size: 14px;
+  outline: none;
 }
-.tab:nth-child(2){background:#16a34a}
-.tab:nth-child(3){background:#9333ea}
-.tab.active{
- outline:3px solid #d9b45b;
- outline-offset:2px;
+
+.slot-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-top: 14px;
 }
-select{
- width:100%;
- padding:13px;
- border:1px solid var(--line);
- border-radius:9px;
- background:white;
- font-size:14px;
- color:var(--ink);
+
+.slot-btn {
+  padding: 13px 5px;
+  background: #242424;
+  color: white;
+  border: 1px solid #383838;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
 }
-.winner{
- background:linear-gradient(120deg,#fff8e7,#fff);
- border:1px solid #f0d99e;
- border-radius:14px;
- padding:20px 12px;
- text-align:center;
+
+.slot-btn.active {
+  background: var(--red);
+  border-color: var(--red);
 }
-.label{
- color:#9a741f;
- font-size:12px;
- font-weight:800;
- letter-spacing:2px;
+
+.result-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
 }
-.number{
- font-size:36px;
- font-weight:900;
- margin:10px 0;
+
+.result-heading {
+  padding: 15px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
 }
-.amount{
- color:#15803d;
- font-size:18px;
- font-weight:900;
+
+.result-heading h2 {
+  font-size: 17px;
 }
-.status{
- color:var(--muted);
- font-size:12px;
- margin-top:9px;
+
+.status {
+  background: #252525;
+  color: #ffc107;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
 }
-.formats,.action-row{
- display:flex;
- flex-wrap:wrap;
- gap:9px;
- margin-top:14px;
+
+.status.published {
+  color: #35d47a;
 }
-.fmt,.action{
- padding:12px 15px;
- border-radius:9px;
- color:white;
+
+.result-info {
+  padding: 15px;
+  text-align: center;
 }
-.jpg{background:#ea580c}
-.webp{background:#0891b2}
-.pdf{background:#dc2626}
-.refresh{background:#2563eb}
-.share{background:#9333ea}
-.print{background:#475569}
-#resultImage{
- display:none;
- width:100%;
- max-width:600px;
- margin:15px auto;
- border-radius:10px;
+
+.result-name {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 10px;
 }
-.prize-card{
- border:1px solid var(--line);
- border-radius:12px;
- padding:14px;
- margin-top:12px;
- background:#fff;
+
+.winner-number {
+  color: #ffcf40;
+  font-size: clamp(30px, 8vw, 44px);
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
 }
-.prize-head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- flex-wrap:wrap;
+
+.winner-amount {
+  color: #35d47a;
+  font-size: 19px;
+  font-weight: bold;
 }
-.prize-head strong{font-size:15px}
-.prize-head span{
- color:#15803d;
- font-weight:800;
- font-size:14px;
+
+.draw-details {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
 }
-.prize-numbers{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(75px,1fr));
- gap:7px;
- margin-top:12px;
+
+.detail-chip {
+  background: #222;
+  border: 1px solid #333;
+  padding: 7px 10px;
+  border-radius: 5px;
+  color: #ccc;
+  font-size: 11px;
 }
-.prize-numbers span{
- text-align:center;
- background:#f4f6fb;
- padding:9px 5px;
- border-radius:7px;
- font-size:13px;
- font-weight:700;
+
+.image-section {
+  padding: 12px;
 }
-.small{
- font-size:12px;
- color:var(--muted);
- line-height:1.6;
+
+.image-title {
+  font-size: 14px;
+  font-weight: bold;
+  margin: 5px 0 12px;
 }
-.empty{
- text-align:center;
- color:#94a3b8;
- padding:22px;
+
+.image-preview {
+  width: 100%;
+  min-height: 100px;
+  background: #090909;
+  border: 1px solid #333;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
-.info{
- background:#eff6ff;
- color:#1e40af;
- padding:12px;
- border-radius:9px;
- font-size:12px;
- line-height:1.6;
+
+.image-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
-.error{
- background:#fee2e2;
- color:#991b1b;
- padding:13px;
- border-radius:9px;
+
+.image-placeholder {
+  color: var(--muted);
+  padding: 30px 10px;
+  text-align: center;
+  font-size: 13px;
 }
-#updated{
- margin-top:14px;
+
+.file-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
 }
-footer{
- text-align:center;
- color:#94a3b8;
- padding:22px;
- font-size:12px;
+
+.file-btn {
+  border: 1px solid #414141;
+  background: #242424;
+  color: white;
+  padding: 12px 5px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
 }
-@media(max-width:480px){
- .container{padding:11px}
- .hero h1{font-size:22px}
- .number{font-size:30px}
- .tab{font-size:12px}
- .action,.fmt{flex:1}
- .prize-numbers{
-  grid-template-columns:repeat(3,1fr);
- }
+
+.file-btn.active {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.file-btn:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.prize-section {
+  padding: 15px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.prize-item {
+  background: #202020;
+  border: 1px solid #333;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.prize-top {
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  border-bottom: 1px solid #333;
+}
+
+.prize-label {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.prize-amount {
+  color: #35d47a;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.prize-numbers {
+  padding: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.number-chip {
+  background: #101010;
+  border: 1px solid #444;
+  border-radius: 5px;
+  padding: 7px 9px;
+  color: #ffcf40;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.prize-note {
+  padding: 0 12px 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.message {
+  background: #171717;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.action-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 12px;
+}
+
+.action-btn {
+  background: #292929;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 11px 5px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  padding: 25px 10px;
+  font-size: 11px;
+  border-top: 1px solid #222;
+  margin-top: 20px;
+}
+
+footer strong {
+  color: var(--red);
+}
+
+.loading {
+  text-align: center;
+  padding: 35px 10px;
+  color: var(--muted);
+}
+
+@media(max-width: 420px) {
+  .container {
+    padding: 10px;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .file-btn {
+    font-size: 11px;
+  }
 }
 </style>
 </head>
@@ -252,449 +399,515 @@ footer{
 <body>
 
 <header>
- <div class="logo">
-  KR KHAN
-  <small>ROYAL RESULTS</small>
- </div>
- <button class="header-btn" onclick="loadResults()">↻ Refresh</button>
+  <div class="logo">KR KHAN <span>ROYAL</span></div>
+  <div class="tagline">RESULT INFORMATION PORTAL</div>
 </header>
 
 <main class="container">
 
-<section class="hero">
- <h1>ROYAL RESULTS</h1>
- <p>Daily Result Information & Previous Results</p>
- <p id="today"></p>
-</section>
+  <div class="top-title">
+    <h1>Royal Results</h1>
+    <p>Result information and published documents</p>
+  </div>
 
-<section class="card">
- <h2 class="section-title">Select Result Time</h2>
+  <div class="controls">
+    <label for="dateSelect">Select Result Date</label>
+    <select id="dateSelect">
+      <option value="">Loading dates...</option>
+    </select>
 
- <div class="tabs">
-  <button class="tab active" onclick="selectSlot('1pm',this)">1:00 PM</button>
-  <button class="tab" onclick="selectSlot('6pm',this)">6:00 PM</button>
-  <button class="tab" onclick="selectSlot('8pm',this)">8:00 PM</button>
- </div>
-</section>
+    <div class="slot-buttons">
+      <button class="slot-btn active" data-slot="1pm">1 PM</button>
+      <button class="slot-btn" data-slot="6pm">6 PM</button>
+      <button class="slot-btn" data-slot="8pm">8 PM</button>
+    </div>
+  </div>
 
-<section class="card">
- <h2 class="section-title">Select Result Date</h2>
- <select id="dateSelect" onchange="changeDate()">
-  <option value="today">Today's Result</option>
- </select>
- <p class="small">Choose a previous date to view historical results.</p>
-</section>
+  <div id="resultArea">
+    <div class="loading">Loading results...</div>
+  </div>
 
-<section class="card">
-
- <h2 class="section-title">Winning Result</h2>
-
- <div class="winner">
-  <div class="label">FIRST PRIZE</div>
-  <div class="number" id="winnerNumber">---</div>
-  <div class="amount" id="winnerAmount">Loading...</div>
-  <div class="status" id="resultStatus">Please wait...</div>
- </div>
-
- <div class="formats">
-  <button class="fmt jpg" onclick="openResult('jpg')">JPG Result</button>
-  <button class="fmt webp" onclick="openResult('webp')">WEBP Result</button>
-  <button class="fmt pdf" onclick="openResult('pdf')">PDF Result</button>
- </div>
-
- <img id="resultImage" alt="Result image">
-
- <div class="action-row">
-  <button class="action refresh" onclick="loadResults()">↻ Refresh</button>
-  <button class="action share" onclick="shareResult()">↗ Share</button>
-  <button class="action print" onclick="window.print()">▤ Print</button>
- </div>
-
- <p class="small" id="updated">Last updated: --</p>
-
-</section>
-
-<section class="card">
- <h2 class="section-title">All Prize Details</h2>
- <div id="prizeList">
-  <div class="empty">Loading prize information...</div>
- </div>
-</section>
-
-<section class="card">
- <h2 class="section-title">Important Information</h2>
- <div class="info">
-  This website provides informational result details.
-  Please verify all information with the official lottery
-  authority. Displayed information is not a guarantee of
-  any prize or payment.
- </div>
-</section>
+  <div class="action-buttons">
+    <button class="action-btn" id="refreshBtn">↻ Refresh</button>
+    <button class="action-btn" id="shareBtn">Share</button>
+    <button class="action-btn" id="printBtn">Print</button>
+  </div>
 
 </main>
 
 <footer>
- © <span id="year"></span> KR KHAN Royal Results
+  <strong>KR KHAN</strong> - ROYAL RESULTS
+  <p style="margin-top:7px">
+    Information portal. Please verify published information from official sources.
+  </p>
+  <p style="margin-top:7px">© <span id="year"></span> KR KHAN</p>
 </footer>
 
 <script>
+"use strict";
 
-// JSON FILE LOCATION
-const API_URL="./results.json";
+/* JSON FILE LOCATION */
+const API_URL = "./results.json";
 
-// APPLICATION DATA
-let allData=null;
-let currentSlot="1pm";
-let selectedDate="today";
-let currentResult=null;
+/* APPLICATION STATE */
+let allData = null;
+let currentSlot = "1pm";
+let selectedDate = "";
+let currentResult = null;
+let activeImageFormat = "jpg";
 
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-const slots={
- "1pm":"1:00 PM",
- "6pm":"6:00 PM",
- "8pm":"8:00 PM"
-};
+$("year").textContent = new Date().getFullYear();
 
-// DATE
-function getToday(){
- const d=new Date();
- const parts=new Intl.DateTimeFormat("en-GB",{
-  timeZone:"Asia/Kolkata",
-  day:"2-digit",
-  month:"2-digit",
-  year:"numeric"
- }).formatToParts(d);
-
- const get=t=>parts.find(x=>x.type===t).value;
-
- return `${get("day")}-${get("month")}-${get("year")}`;
+/* SAFE HTML TEXT */
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
 }
 
-function formatDate(date){
- if(!date)return "";
- const p=date.split("-");
- return p.length===3?`${p[0]}-${p[1]}-${p[2]}`:date;
+/* FORMAT AMOUNT */
+function formatAmount(value) {
+  const amount = Number(value);
+  if (!Number.isFinite(amount)) return "—";
+
+  return "₹" + amount.toLocaleString("en-IN");
 }
 
-$("today").textContent="Today: "+getToday();
-$("year").textContent=new Date().getFullYear();
+/* UNWRAP API DATA */
+function unwrap(entry) {
+  if (!entry) return null;
 
-// NORMALIZE JSON ENTRY
-function unwrap(entry){
- if(!entry)return null;
+  if (entry.success === true && entry.data) {
+    return entry.data;
+  }
 
- // Your JSON uses success:true and data:{...}
- if(entry.success===true){
-  return entry.data||null;
- }
-
- // Also supports direct data format
- return entry;
+  return entry.data || entry;
 }
 
-// LOAD JSON
-async function loadResults(){
+/* DATE SORTING */
+function dateToTime(dateString) {
+  if (!dateString) return 0;
 
- $("resultStatus").textContent="Loading results...";
+  const parts = dateString.split("-");
 
- try{
+  if (parts.length !== 3) return 0;
 
-  const response=await fetch(
-   API_URL+"?t="+Date.now(),
-   {cache:"no-store"}
+  const day = Number(parts[0]);
+  const month = Number(parts[1]) - 1;
+  const year = Number(parts[2]);
+
+  return new Date(year, month, day).getTime();
+}
+
+/* GET ALL AVAILABLE DATES */
+function getAvailableDates() {
+  const dates = new Set();
+
+  if (allData?.date) {
+    dates.add(allData.date);
+  }
+
+  if (allData?.history) {
+    Object.keys(allData.history).forEach(date => {
+      dates.add(date);
+    });
+  }
+
+  return [...dates].sort((a, b) =>
+    dateToTime(b) - dateToTime(a)
   );
+}
 
-  if(!response.ok){
-   throw new Error("results.json could not be loaded");
+/* GET RESULT FOR SELECTED DATE */
+function getResult() {
+  if (!allData) return null;
+
+  let entry = null;
+
+  if (
+    allData.date === selectedDate &&
+    allData.results
+  ) {
+    entry = allData.results[currentSlot];
   }
 
-  const json=await response.json();
-
-  if(!json || !json.results){
-   throw new Error("Invalid JSON structure");
+  if (!entry && allData.history?.[selectedDate]) {
+    entry = allData.history[selectedDate][currentSlot];
   }
 
-  allData=json;
+  return unwrap(entry);
+}
 
-  buildDateList();
+/* BUILD DATE DROPDOWN */
+function buildDateList() {
+  const dates = getAvailableDates();
+  const select = $("dateSelect");
+
+  select.innerHTML = "";
+
+  if (!dates.length) {
+    select.innerHTML = '<option value="">No dates available</option>';
+    return;
+  }
+
+  dates.forEach(date => {
+    const option = document.createElement("option");
+    option.value = date;
+    option.textContent = date;
+    select.appendChild(option);
+  });
+
+  if (!selectedDate || !dates.includes(selectedDate)) {
+    selectedDate = dates[0];
+  }
+
+  select.value = selectedDate;
+}
+
+/* RENDER RESULT */
+function renderResult() {
+  const data = getResult();
+
+  currentResult = data;
+  activeImageFormat = "jpg";
+
+  if (!data) {
+    $("resultArea").innerHTML = `
+      <div class="message">
+        No result information available for this date and time.
+      </div>
+    `;
+    return;
+  }
+
+  const first = data.first || null;
+  const files = data.files || {};
+
+  const firstNumber = first
+    ? `${first.series ? first.series + " " : ""}${first.number || ""}`
+    : "Not Published";
+
+  const firstAmount = first?.amount
+    ? formatAmount(first.amount)
+    : "—";
+
+  const status = data.status || "unknown";
+  const published = status.toLowerCase() === "published";
+
+  const prizes = Array.isArray(data.prizes)
+    ? data.prizes
+    : [];
+
+  let prizeHTML = "";
+
+  prizes.forEach(prize => {
+    const numbers = Array.isArray(prize.numbers)
+      ? prize.numbers
+      : [];
+
+    prizeHTML += `
+      <div class="prize-item">
+        <div class="prize-top">
+          <div class="prize-label">
+            ${escapeHTML(prize.label || prize.tier || "Prize")}
+          </div>
+          <div class="prize-amount">
+            ${formatAmount(prize.amount)}
+          </div>
+        </div>
+
+        <div class="prize-numbers">
+          ${
+            numbers.length
+              ? numbers.map(number => `
+                <span class="number-chip">
+                  ${escapeHTML(number)}
+                </span>
+              `).join("")
+              : '<span style="color:#888">No numbers available</span>'
+          }
+        </div>
+
+        ${
+          prize.note
+            ? `<div class="prize-note">${escapeHTML(prize.note)}</div>`
+            : ""
+        }
+      </div>
+    `;
+  });
+
+  $("resultArea").innerHTML = `
+    <section class="result-card">
+
+      <div class="result-heading">
+        <h2>${escapeHTML(data.name || "Royal Result")}</h2>
+        <span class="status ${published ? "published" : ""}">
+          ${escapeHTML(status)}
+        </span>
+      </div>
+
+      <div class="result-info">
+        <div class="result-name">
+          ${escapeHTML(data.lottery || "Result")}
+        </div>
+
+        <div class="winner-number">
+          ${escapeHTML(firstNumber)}
+        </div>
+
+        <div class="winner-amount">
+          ${firstAmount}
+        </div>
+
+        <div class="draw-details">
+          <span class="detail-chip">
+            Date: ${escapeHTML(data.date || selectedDate)}
+          </span>
+
+          <span class="detail-chip">
+            Draw: ${escapeHTML(data.draw_no ?? "—")}
+          </span>
+
+          <span class="detail-chip">
+            Time: ${escapeHTML(data.draw_time || currentSlot)}
+          </span>
+        </div>
+      </div>
+
+      <div class="image-section">
+
+        <div class="image-title">Result Image</div>
+
+        <div class="image-preview" id="imagePreview">
+          <div class="image-placeholder">Loading result image...</div>
+        </div>
+
+        <div class="file-buttons">
+
+          <button
+            class="file-btn active"
+            id="jpgBtn"
+            type="button"
+            ${files.jpg ? "" : "disabled"}
+          >
+            JPG
+          </button>
+
+          <button
+            class="file-btn"
+            id="webpBtn"
+            type="button"
+            ${files.webp ? "" : "disabled"}
+          >
+            WEBP
+          </button>
+
+          <button
+            class="file-btn"
+            id="pdfBtn"
+            type="button"
+            ${files.pdf ? "" : "disabled"}
+          >
+            PDF
+          </button>
+
+        </div>
+      </div>
+
+      <div class="prize-section">
+        <div class="section-title">Prize Details</div>
+
+        ${
+          prizeHTML ||
+          '<div class="message">No prize details available.</div>'
+        }
+      </div>
+
+    </section>
+  `;
+
+  /* SHOW JPG AUTOMATICALLY */
+  showImage("jpg");
+
+  /* FORMAT BUTTONS */
+  $("jpgBtn").addEventListener("click", () => {
+    showImage("jpg");
+  });
+
+  $("webpBtn").addEventListener("click", () => {
+    showImage("webp");
+  });
+
+  $("pdfBtn").addEventListener("click", () => {
+    openPDF();
+  });
+}
+
+/* SHOW JPG OR WEBP IMAGE */
+function showImage(format) {
+  if (!currentResult) return;
+
+  const files = currentResult.files || {};
+  let imageUrl = files[format];
+
+  if (!imageUrl) {
+    alert(format.toUpperCase() + " image is not available.");
+    return;
+  }
+
+  activeImageFormat = format;
+
+  const preview = $("imagePreview");
+
+  preview.innerHTML = `
+    <div class="image-placeholder">Loading image...</div>
+  `;
+
+  const img = new Image();
+
+  img.alt = "Published Result Image";
+  img.loading = "eager";
+
+  img.onload = function() {
+    preview.innerHTML = "";
+    preview.appendChild(img);
+  };
+
+  img.onerror = function() {
+    preview.innerHTML = `
+      <div class="image-placeholder">
+        Image could not be loaded.
+        <br><br>
+        Try another format.
+      </div>
+    `;
+  };
+
+  img.src = imageUrl;
+
+  $("jpgBtn")?.classList.toggle("active", format === "jpg");
+  $("webpBtn")?.classList.toggle("active", format === "webp");
+}
+
+/* OPEN PDF */
+function openPDF() {
+  const pdfUrl = currentResult?.files?.pdf;
+
+  if (!pdfUrl) {
+    alert("PDF is not available.");
+    return;
+  }
+
+  window.open(pdfUrl, "_blank", "noopener,noreferrer");
+}
+
+/* LOAD JSON */
+async function loadResults() {
+  $("resultArea").innerHTML = `
+    <div class="loading">Loading results...</div>
+  `;
+
+  try {
+    const response = await fetch(
+      API_URL + "?t=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error("JSON file not found. HTTP " + response.status);
+    }
+
+    const json = await response.json();
+
+    allData = json;
+
+    buildDateList();
+    renderResult();
+
+  } catch (error) {
+    console.error(error);
+
+    $("resultArea").innerHTML = `
+      <div class="message">
+        Unable to load result data.
+        <br><br>
+        Please check that results.json is uploaded
+        in the same folder as index.html.
+        <br><br>
+        ${escapeHTML(error.message)}
+      </div>
+    `;
+  }
+}
+
+/* SLOT BUTTONS */
+document.querySelectorAll(".slot-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".slot-btn").forEach(btn => {
+      btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    currentSlot = button.dataset.slot;
+
+    renderResult();
+  });
+});
+
+/* DATE CHANGE */
+$("dateSelect").addEventListener("change", event => {
+  selectedDate = event.target.value;
   renderResult();
+});
 
-  $("updated").textContent=
-   "Last updated: "+
-   new Date().toLocaleTimeString("en-IN",{
-    timeZone:"Asia/Kolkata"
-   });
+/* REFRESH */
+$("refreshBtn").addEventListener("click", () => {
+  loadResults();
+});
 
- }catch(error){
+/* SHARE */
+$("shareBtn").addEventListener("click", async () => {
+  const shareData = {
+    title: "KR KHAN Royal Results",
+    text: "View result information on KR KHAN Royal Results.",
+    url: window.location.href
+  };
 
-  console.error(error);
-
-  $("winnerNumber").textContent="---";
-  $("winnerAmount").textContent="Result unavailable";
-  $("resultStatus").textContent=
-   "Unable to load results.json. Check your file location.";
-
-  $("prizeList").innerHTML=
-   '<div class="error">Unable to load result information.</div>';
- }
-}
-
-// HISTORY DATE LIST
-function dateValue(date){
- const p=date.split("-");
- return new Date(+p[2],+p[1]-1,+p[0]).getTime();
-}
-
-function buildDateList(){
-
- const select=$("dateSelect");
- const oldValue=selectedDate;
-
- select.innerHTML="";
-
- const current=document.createElement("option");
- current.value="today";
- current.textContent="Today's Result ("+(allData.date||"")+")";
- select.appendChild(current);
-
- const history=allData.history||{};
-
- const dates=Object.keys(history).sort(
-  (a,b)=>dateValue(b)-dateValue(a)
- );
-
- dates.forEach(date=>{
-  const option=document.createElement("option");
-  option.value=date;
-  option.textContent=date;
-  select.appendChild(option);
- });
-
- if(oldValue!=="today" && history[oldValue]){
-  select.value=oldValue;
- }else{
-  selectedDate="today";
-  select.value="today";
- }
-}
-
-// SLOT SELECT
-function selectSlot(slot,btn){
-
- currentSlot=slot;
-
- document.querySelectorAll(".tab").forEach(b=>{
-  b.classList.remove("active");
- });
-
- btn.classList.add("active");
-
- renderResult();
-}
-
-// DATE SELECT
-function changeDate(){
-
- selectedDate=$("dateSelect").value;
- renderResult();
-}
-
-// GET CURRENT RESULT
-function getResult(){
-
- if(!allData)return null;
-
- let entry=null;
-
- if(selectedDate==="today"){
-  entry=allData.results?.[currentSlot];
- }else{
-  entry=allData.history?.[selectedDate]?.[currentSlot];
- }
-
- return unwrap(entry);
-}
-
-// DISPLAY RESULT
-function renderResult(){
-
- if(!allData)return;
-
- currentResult=getResult();
-
- $("resultImage").style.display="none";
- $("resultImage").removeAttribute("src");
-
- if(!currentResult){
-
-  $("winnerNumber").textContent="---";
-  $("winnerAmount").textContent="No result available";
-  $("resultStatus").textContent="No data for selected time.";
-
-  $("prizeList").innerHTML=
-   '<div class="empty">No prize details available.</div>';
-
-  return;
- }
-
- const first=currentResult.first;
-
- if(first && first.number){
-
-  $("winnerNumber").textContent=
-   (first.series?first.series+" ":"")+first.number;
-
-  $("winnerAmount").textContent=
-   "₹"+Number(first.amount||0).toLocaleString("en-IN");
-
- }else{
-
-  $("winnerNumber").textContent="---";
-  $("winnerAmount").textContent="Result not published";
- }
-
- const status=currentResult.status||"unknown";
-
- $("resultStatus").textContent=
-  status==="published"
-   ?"Result Published"
-   :status.toUpperCase()+" - "+slots[currentSlot];
-
- renderPrizes(currentResult.prizes||[]);
-}
-
-// DISPLAY ALL PRIZES
-function renderPrizes(prizes){
-
- const container=$("prizeList");
- container.innerHTML="";
-
- if(!prizes.length){
-  container.innerHTML=
-   '<div class="empty">Prize information is not published yet.</div>';
-  return;
- }
-
- prizes.forEach(prize=>{
-
-  const box=document.createElement("div");
-  box.className="prize-card";
-
-  const head=document.createElement("div");
-  head.className="prize-head";
-
-  const title=document.createElement("strong");
-  title.textContent=prize.label||prize.tier||"Prize";
-
-  const amount=document.createElement("span");
-  amount.textContent=
-   "₹"+Number(prize.amount||0).toLocaleString("en-IN");
-
-  head.append(title,amount);
-
-  const numbers=document.createElement("div");
-  numbers.className="prize-numbers";
-
-  (prize.numbers||[]).forEach(number=>{
-
-   const item=document.createElement("span");
-   item.textContent=number;
-   numbers.appendChild(item);
-
-  });
-
-  box.append(head);
-
-  if(prize.note){
-   const note=document.createElement("p");
-   note.className="small";
-   note.textContent=prize.note;
-   box.appendChild(note);
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(window.location.href);
+      alert("Website link copied!");
+    } else {
+      prompt("Copy website link:", window.location.href);
+    }
+  } catch (error) {
+    console.log("Share cancelled.");
   }
+});
 
-  if((prize.numbers||[]).length){
-   box.appendChild(numbers);
-  }
+/* PRINT */
+$("printBtn").addEventListener("click", () => {
+  window.print();
+});
 
-  container.appendChild(box);
-
- });
-}
-
-// OPEN JPG WEBP PDF
-function openResult(format){
-
- if(!currentResult){
-  alert("Result is not available.");
-  return;
- }
-
- const url=currentResult.files?.[format];
-
- if(!url){
-  alert(format.toUpperCase()+" file is not available yet.");
-  return;
- }
-
- if(format==="jpg" || format==="webp"){
-
-  $("resultImage").src=url;
-  $("resultImage").style.display="block";
-
-  $("resultImage").scrollIntoView({
-   behavior:"smooth",
-   block:"center"
-  });
-
- }else{
-
-  window.open(url,"_blank","noopener,noreferrer");
-
- }
-}
-
-// SHARE
-async function shareResult(){
-
- const text=
-  "KR KHAN ROYAL RESULTS\n"+
-  "Date: "+(currentResult?.date||allData?.date||"")+"\n"+
-  "Time: "+slots[currentSlot]+"\n"+
-  "First Prize: "+$("winnerNumber").textContent;
-
- if(navigator.share){
-
-  try{
-   await navigator.share({
-    title:"KR KHAN Royal Results",
-    text:text,
-    url:location.href
-   });
-  }catch(e){}
-
- }else{
-
-  try{
-   await navigator.clipboard.writeText(
-    text+"\n"+location.href
-   );
-   alert("Result information copied!");
-
-  }catch(e){
-   prompt("Copy result information:",text);
-  }
-
- }
-}
-
-// START
+/* INITIAL LOAD */
 loadResults();
 
-// AUTO REFRESH EVERY 60 SECONDS
-setInterval(loadResults,60000);
+/* AUTOMATIC REFRESH EVERY 60 SECONDS */
+setInterval(() => {
+  loadResults();
+}, 60000);
 
 </script>
-
 </body>
 </html>
