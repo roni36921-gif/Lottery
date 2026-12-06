@@ -19,8 +19,8 @@
   --bg: #080808;
   --card: #151515;
   --border: #292929;
-  --text: #ffffff;
-  --muted: #a5a5a5;
+  --text: #fff;
+  --muted: #aaa;
 }
 
 body {
@@ -361,6 +361,17 @@ select {
   cursor: pointer;
 }
 
+.update-info {
+  text-align: center;
+  color: #888;
+  font-size: 11px;
+  padding: 8px;
+}
+
+.update-info span {
+  color: #35d47a;
+}
+
 footer {
   text-align: center;
   color: #777;
@@ -427,6 +438,13 @@ footer strong {
     <div class="loading">Loading results...</div>
   </div>
 
+  <div class="update-info">
+    Auto-check: Every 10 seconds |
+    <span id="connectionStatus">Connecting...</span>
+    <br>
+    Last checked: <span id="lastChecked">—</span>
+  </div>
+
   <div class="action-buttons">
     <button class="action-btn" id="refreshBtn">↻ Refresh</button>
     <button class="action-btn" id="shareBtn">Share</button>
@@ -449,12 +467,17 @@ footer strong {
 /* JSON FILE LOCATION */
 const API_URL = "./results.json";
 
+/* AUTO UPDATE SETTINGS */
+const REFRESH_INTERVAL = 10000;
+
 /* APPLICATION STATE */
 let allData = null;
 let currentSlot = "1pm";
 let selectedDate = "";
 let currentResult = null;
 let activeImageFormat = "jpg";
+let lastJSON = "";
+let isLoading = false;
 
 const $ = id => document.getElementById(id);
 
@@ -549,6 +572,8 @@ function buildDateList() {
   const dates = getAvailableDates();
   const select = $("dateSelect");
 
+  const previousDate = selectedDate;
+
   select.innerHTML = "";
 
   if (!dates.length) {
@@ -563,7 +588,9 @@ function buildDateList() {
     select.appendChild(option);
   });
 
-  if (!selectedDate || !dates.includes(selectedDate)) {
+  if (previousDate && dates.includes(previousDate)) {
+    selectedDate = previousDate;
+  } else {
     selectedDate = dates[0];
   }
 
@@ -586,8 +613,8 @@ function renderResult() {
     return;
   }
 
-  const first = data.first || null;
   const files = data.files || {};
+  const first = data.first || null;
 
   const firstNumber = first
     ? `${first.series ? first.series + " " : ""}${first.number || ""}`
@@ -686,35 +713,28 @@ function renderResult() {
         <div class="image-title">Result Image</div>
 
         <div class="image-preview" id="imagePreview">
-          <div class="image-placeholder">Loading result image...</div>
+          <div class="image-placeholder">
+            Checking result image...
+          </div>
         </div>
 
         <div class="file-buttons">
 
-          <button
-            class="file-btn active"
-            id="jpgBtn"
-            type="button"
-            ${files.jpg ? "" : "disabled"}
-          >
+          <button class="file-btn active"
+            id="jpgBtn" type="button"
+            ${files.jpg ? "" : "disabled"}>
             JPG
           </button>
 
-          <button
-            class="file-btn"
-            id="webpBtn"
-            type="button"
-            ${files.webp ? "" : "disabled"}
-          >
+          <button class="file-btn"
+            id="webpBtn" type="button"
+            ${files.webp ? "" : "disabled"}>
             WEBP
           </button>
 
-          <button
-            class="file-btn"
-            id="pdfBtn"
-            type="button"
-            ${files.pdf ? "" : "disabled"}
-          >
+          <button class="file-btn"
+            id="pdfBtn" type="button"
+            ${files.pdf ? "" : "disabled"}>
             PDF
           </button>
 
@@ -733,10 +753,23 @@ function renderResult() {
     </section>
   `;
 
-  /* SHOW JPG AUTOMATICALLY */
-  showImage("jpg");
+  /* SHOW IMAGE AUTOMATICALLY */
+  if (files.jpg) {
+    showImage("jpg");
+  } else if (files.webp) {
+    showImage("webp");
+  } else {
+    $("imagePreview").innerHTML = `
+      <div class="image-placeholder">
+        ${
+          published
+            ? "Result image is not available yet."
+            : "Result image will appear after publication."
+        }
+      </div>
+    `;
+  }
 
-  /* FORMAT BUTTONS */
   $("jpgBtn").addEventListener("click", () => {
     showImage("jpg");
   });
@@ -755,7 +788,7 @@ function showImage(format) {
   if (!currentResult) return;
 
   const files = currentResult.files || {};
-  let imageUrl = files[format];
+  const imageUrl = files[format];
 
   if (!imageUrl) {
     alert(format.toUpperCase() + " image is not available.");
@@ -773,7 +806,6 @@ function showImage(format) {
   const img = new Image();
 
   img.alt = "Published Result Image";
-  img.loading = "eager";
 
   img.onload = function() {
     preview.innerHTML = "";
@@ -808,42 +840,73 @@ function openPDF() {
   window.open(pdfUrl, "_blank", "noopener,noreferrer");
 }
 
-/* LOAD JSON */
-async function loadResults() {
-  $("resultArea").innerHTML = `
-    <div class="loading">Loading results...</div>
-  `;
+/* UPDATE CONNECTION STATUS */
+function setConnectionStatus(message, online = true) {
+  const status = $("connectionStatus");
+
+  status.textContent = message;
+  status.style.color = online ? "#35d47a" : "#ff6464";
+}
+
+/* LOAD JSON WITHOUT UNNECESSARY RENDERING */
+async function loadResults(forceRender = false) {
+  if (isLoading || !navigator.onLine) {
+    if (!navigator.onLine) {
+      setConnectionStatus("Offline", false);
+    }
+    return;
+  }
+
+  isLoading = true;
 
   try {
     const response = await fetch(
-      API_URL + "?t=" + Date.now(),
-      { cache: "no-store" }
+      API_URL + "?_=" + Date.now(),
+      {
+        cache: "no-store"
+      }
     );
 
     if (!response.ok) {
-      throw new Error("JSON file not found. HTTP " + response.status);
+      throw new Error("JSON file error: " + response.status);
     }
 
     const json = await response.json();
+    const newJSON = JSON.stringify(json);
 
-    allData = json;
+    $("lastChecked").textContent =
+      new Date().toLocaleTimeString();
 
-    buildDateList();
-    renderResult();
+    setConnectionStatus("Online", true);
+
+    /* RENDER ONLY IF DATA CHANGES */
+    if (newJSON !== lastJSON || forceRender || !allData) {
+      lastJSON = newJSON;
+      allData = json;
+
+      buildDateList();
+      renderResult();
+    }
 
   } catch (error) {
     console.error(error);
+    setConnectionStatus("Update failed", false);
 
-    $("resultArea").innerHTML = `
-      <div class="message">
-        Unable to load result data.
-        <br><br>
-        Please check that results.json is uploaded
-        in the same folder as index.html.
-        <br><br>
-        ${escapeHTML(error.message)}
-      </div>
-    `;
+    if (!allData) {
+      $("resultArea").innerHTML = `
+        <div class="message">
+          Unable to load result data.
+          <br><br>
+          Please check that results.json is uploaded
+          in the same folder as index.html.
+          <br><br>
+          ${escapeHTML(error.message)}
+        </div>
+      `;
+    }
+
+  } finally {
+    isLoading = false;
   }
 }
 
@@ -868,9 +931,9 @@ $("dateSelect").addEventListener("change", event => {
   renderResult();
 });
 
-/* REFRESH */
+/* MANUAL REFRESH */
 $("refreshBtn").addEventListener("click", () => {
-  loadResults();
+  loadResults(true);
 });
 
 /* SHARE */
@@ -900,13 +963,25 @@ $("printBtn").addEventListener("click", () => {
   window.print();
 });
 
-/* INITIAL LOAD */
-loadResults();
+/* WHEN USER RETURNS TO WEBSITE */
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    loadResults();
+  }
+});
 
-/* AUTOMATIC REFRESH EVERY 60 SECONDS */
+/* WHEN INTERNET RETURNS */
+window.addEventListener("online", () => {
+  loadResults(true);
+});
+
+/* FIRST LOAD */
+loadResults(true);
+
+/* AUTOMATIC CHECK EVERY 10 SECONDS */
 setInterval(() => {
   loadResults();
-}, 60000);
+}, REFRESH_INTERVAL);
 
 </script>
 </body>
