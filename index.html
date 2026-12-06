@@ -4,938 +4,345 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<meta name="ogh-site-verification" content="1nqgxwvp8rgasrxrg8rlwaop09zwwb66">
-<meta name="description" content="KR KHAN Royal Results - Lottery result updates and ticket checking.">
 <title>KR KHAN - Royal Results</title>
-
 <style>
 :root{
-  --bg:#080808;
-  --panel:#141414;
-  --gold:#d6ad55;
-  --gold2:#f8df91;
-  --text:#f5f5f5;
-  --muted:#999;
-  --border:rgba(214,173,85,.25);
+ --gold:#c99a32;--ink:#172033;--muted:#64748b;
+ --white:#fff;--bg:#f4f6fb;--line:#e7eaf0;
 }
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box}
 body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
-  min-height:100vh;
-  -webkit-tap-highlight-color:transparent;
+ margin:0;background:var(--bg);color:var(--ink);
+ font-family:Arial,sans-serif;
 }
-.container{width:94%;max-width:950px;margin:auto}
-
 header{
-  background:linear-gradient(135deg,#17130b,#080808);
-  border-bottom:1px solid var(--border);
-  padding:20px 0;
+ background:#fff;padding:17px 15px;
+ border-bottom:1px solid var(--line);
+ display:flex;align-items:center;justify-content:space-between;
+ position:sticky;top:0;z-index:5;
+ box-shadow:0 3px 15px #00000008;
 }
-.brand{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
+.logo{font-size:21px;font-weight:900;color:#bd8b20}
+.logo small{display:block;font-size:10px;letter-spacing:3px;color:#64748b}
+.header-btn{background:#172033;color:white;border:0;border-radius:9px;padding:10px 13px}
+.container{max-width:850px;margin:auto;padding:17px}
+.hero{
+ background:linear-gradient(120deg,#fff,#fff9e9);
+ border:1px solid #f0dfb5;border-radius:18px;padding:22px;
+ text-align:center;margin-bottom:17px;
 }
-.logo{width:65px;height:65px;flex-shrink:0}
-.brand-name{
-  font-size:29px;
-  font-weight:900;
-  letter-spacing:3px;
-  color:var(--gold2);
-  text-shadow:0 0 15px rgba(214,173,85,.3);
+.hero h1{margin:0;color:#a87917;font-size:25px}
+.hero p{color:#64748b;margin:8px 0 0;font-size:13px}
+.card{
+ background:#fff;border:1px solid var(--line);
+ border-radius:16px;padding:17px;margin-bottom:16px;
+ box-shadow:0 5px 20px #17203308;
 }
-.brand-sub{
-  font-size:10px;
-  letter-spacing:4px;
-  color:var(--gold);
-  margin-top:5px;
-  text-align:center;
+.section-title{font-size:17px;font-weight:800;margin:0 0 14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+button{cursor:pointer;font-weight:700;border:0;transition:.2s}
+button:active{transform:scale(.97)}
+.tab{padding:13px 5px;border-radius:11px;color:white}
+.t1{background:#2563eb}.t2{background:#16a34a}.t3{background:#9333ea}
+.tab.active{outline:3px solid #d9b45b;outline-offset:2px}
+.winner{
+ background:linear-gradient(120deg,#fff8e7,#fff);
+ border:1px solid #f0d99e;border-radius:14px;padding:17px;
+ text-align:center;
 }
-.tagline{
-  text-align:center;
-  color:#aaa;
-  font-size:10px;
-  letter-spacing:2px;
-  margin-top:13px;
+.winner .label{font-size:12px;color:#9a741f;font-weight:800;letter-spacing:1px}
+.winner .number{font-size:34px;font-weight:900;color:#172033;margin:9px 0}
+.winner .amount{color:#15803d;font-weight:800}
+.status{font-size:12px;color:#64748b;margin-top:8px}
+.formats{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.fmt{padding:10px 16px;border-radius:9px;color:#fff}
+.jpg{background:#ea580c}.webp{background:#0891b2}.pdf{background:#dc2626}
+.action-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.action{padding:11px 14px;border-radius:9px;color:white}
+.refresh{background:#2563eb}.share{background:#9333ea}
+.print{background:#475569}.save{background:#0f9d75}
+input{
+ width:100%;padding:14px;border:1px solid #dce1e9;
+ border-radius:10px;font-size:15px;outline:none;background:#fff;
 }
-.top-info{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
-  margin:18px 0;
-  color:var(--muted);
-  font-size:12px;
-}
-.status{color:#5de69b}
-.error{color:#ff7979}
-.loading{color:var(--gold2)}
-
-.action-section{
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-  margin-bottom:25px;
-  background:linear-gradient(145deg,#181818,#0d0d0d);
-  padding:16px;
-  border-radius:16px;
-  border:1px solid var(--border);
-  box-shadow:0 8px 24px rgba(0,0,0,.4);
-}
-.action-buttons{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-}
-.action-btn{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  background:rgba(214,173,85,.05);
-  color:var(--gold2);
-  border:1px solid rgba(214,173,85,.3);
-  border-radius:12px;
-  padding:16px 8px;
-  font-family:inherit;
-  cursor:pointer;
-}
-.action-btn:active{
-  background:rgba(214,173,85,.15);
-  transform:scale(.97);
-}
-.action-btn svg{
-  width:28px;height:28px;
-  fill:none;stroke:var(--gold2);
-  stroke-width:2;stroke-linecap:round;
-  stroke-linejoin:round;margin-bottom:8px;
-}
-.action-btn span{
-  font-size:12px;font-weight:600;
-  text-align:center;line-height:1.3;
-}
-.my-tickets-row{
-  background:rgba(255,251,239,.05);
-  border:1px solid rgba(255,251,239,.1);
-  border-radius:12px;padding:14px 16px;
-  display:flex;justify-content:space-between;
-  align-items:center;color:#ddd;cursor:pointer;
-}
-.my-tickets-left{
-  display:flex;align-items:center;gap:8px;
-  font-size:15px;font-weight:700;color:#fff;
-}
-.my-tickets-right{
-  display:flex;flex-direction:column;
-  align-items:flex-end;line-height:1.2;
-}
-.my-tickets-count{
-  font-size:20px;font-weight:800;color:var(--gold2);
-}
-.my-tickets-label{
-  font-size:10px;color:#aaa;
-  display:flex;align-items:center;gap:4px;
-}
-.green-dot{
-  width:6px;height:6px;background:#22c55e;
-  border-radius:50%;display:inline-block;
-}
-.add-ticket-btn{
-  display:flex;align-items:center;
-  justify-content:center;gap:6px;width:100%;
-  background:transparent;
-  border:1px dashed rgba(214,173,85,.4);
-  border-radius:12px;padding:14px;
-  color:var(--gold);font-size:14px;
-  font-weight:700;cursor:pointer;
-}
-.add-ticket-btn:active{background:rgba(214,173,85,.1)}
-
-.modal-overlay{
-  position:fixed;inset:0;
-  background:rgba(0,0,0,.8);
-  backdrop-filter:blur(4px);
-  display:none;align-items:center;
-  justify-content:center;z-index:1000;padding:20px;
-}
-.modal-overlay.active{display:flex}
-.modal-box{
-  background:#141414;border:1px solid var(--border);
-  border-radius:16px;width:100%;max-width:350px;
-  padding:24px;position:relative;
-}
-.modal-close{
-  position:absolute;top:15px;right:15px;
-  background:none;border:none;color:#888;
-  font-size:24px;cursor:pointer;
-}
-.modal-title{
-  color:var(--gold2);font-size:18px;
-  font-weight:bold;margin-bottom:20px;
-  text-align:center;letter-spacing:1px;
-}
-.modal-input{
-  width:100%;background:#080808;
-  border:1px solid #333;border-radius:8px;
-  padding:14px;color:#fff;font-size:16px;
-  margin-bottom:15px;outline:none;
-}
-.modal-input:focus{border-color:var(--gold)}
-.modal-btn{
-  width:100%;
-  background:linear-gradient(135deg,var(--gold2),var(--gold));
-  color:#111;border:none;border-radius:8px;
-  padding:14px;font-size:16px;font-weight:bold;
-  cursor:pointer;
-}
-.modal-btn:disabled{opacity:.5;cursor:not-allowed}
-
-.ticket-list{max-height:200px;overflow-y:auto;margin-bottom:15px}
-.ticket-item{
-  display:flex;justify-content:space-between;
-  background:#1a1a1a;padding:10px 14px;
-  border-radius:8px;margin-bottom:8px;
-  border-left:3px solid var(--gold);font-size:14px;
-}
-.empty-tickets{text-align:center;color:#999;padding:20px 5px;font-size:13px}
-
-.scanner-container{
-  width:100%;height:220px;background:#000;
-  border-radius:12px;position:relative;
-  overflow:hidden;display:flex;
-  align-items:center;justify-content:center;
-  border:2px solid #333;
-}
-.scanner-box{
-  width:70%;height:60%;
-  border:2px solid var(--gold);border-radius:10px;
-  position:relative;
-}
-.scanner-line{
-  position:absolute;top:0;left:0;width:100%;height:2px;
-  background:#5de69b;box-shadow:0 0 10px #5de69b;
-  animation:scan 2s linear infinite;
-}
-@keyframes scan{
-  0%{top:0}
-  50%{top:100%}
-  100%{top:0}
-}
-.scanner-text{
-  color:var(--gold2);font-size:12px;
-  text-align:center;margin-top:15px;
-}
-
-.tabs{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:9px;margin:20px 0;
-}
-.tab{
-  border:1px solid var(--border);
-  background:#151515;color:#aaa;
-  padding:15px 5px;border-radius:9px;
-  font-size:14px;font-weight:bold;cursor:pointer;
-}
-.tab.active{
-  color:#111;
-  background:linear-gradient(135deg,var(--gold2),var(--gold));
-  border-color:var(--gold);
-  box-shadow:0 4px 12px rgba(214,173,85,.2);
-}
-.panel{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:13px;padding:12px;margin-bottom:16px;
-}
-.winner-card{
-  display:none;text-align:center;
-  padding:24px 12px;margin-bottom:13px;
-  border:1px solid rgba(214,173,85,.55);
-  border-radius:12px;
-  background:radial-gradient(ellipse at top,rgba(214,173,85,.17),transparent 70%),linear-gradient(145deg,#201a0d,#0c0c0c 65%);
-}
-.winner-card.visible{display:block}
-.winner-label{
-  color:var(--gold);font-size:11px;
-  font-weight:bold;letter-spacing:3px;margin-bottom:12px;
-}
-.winner-number{
-  color:var(--gold2);
-  font-size:clamp(30px,8vw,52px);
-  font-weight:900;letter-spacing:3px;
-  overflow-wrap:anywhere;
-}
-.winner-amount{
-  color:#fff;font-size:clamp(23px,6vw,34px);
-  font-weight:900;margin-top:13px;
-}
-.winner-prize{
-  display:inline-block;margin-top:13px;
-  padding:7px 16px;border-radius:30px;
-  border:1px solid var(--gold);color:var(--gold2);
-  font-size:10px;font-weight:bold;letter-spacing:2px;
-}
-.winner-name{color:#aaa;font-size:11px;margin-top:12px}
-
-.image-wrap{width:100%;overflow:hidden;border-radius:8px;background:#090909}
-.result-image{display:block;width:100%;height:auto;object-fit:contain;border-radius:8px}
-.result-pdf{
-  display:block;width:100%;height:75vh;
-  min-height:450px;border:0;border-radius:8px;background:#fff;
-}
-.format-switch{
-  display:none;grid-template-columns:repeat(3,1fr);
-  gap:9px;margin-top:13px;
-}
-.format-switch.visible{display:grid}
-.format-btn{
-  padding:12px 5px;border:1px solid var(--border);
-  border-radius:8px;background:#101010;
-  color:#aaa;font-size:12px;font-weight:bold;cursor:pointer;
-}
-.format-btn.active{
-  color:#111;background:linear-gradient(135deg,var(--gold2),var(--gold));
-}
-.format-btn:disabled{opacity:.35;cursor:not-allowed}
-.empty{
-  text-align:center;color:#aaa;
-  padding:45px 12px;line-height:1.8;font-size:14px;
-}
-.ad-box{
-  display:flex;align-items:center;justify-content:center;
-  flex-direction:column;width:100%;margin:18px auto;
-  text-align:center;overflow:hidden;
-}
-.ad-label{color:#555;font-size:9px;letter-spacing:2px;margin-bottom:7px}
-.ad-468{max-width:468px;min-height:60px}
-.ad-300{max-width:300px;min-height:250px}
-.ad-box iframe{max-width:100%;border:0}
-footer{
-  text-align:center;padding:25px 10px;color:#888;
-  border-top:1px solid var(--border);margin-top:25px;
-  font-size:12px;line-height:2;
-}
-footer strong{color:var(--gold)}
-
-@media(max-width:550px){
-  .container{width:93%}
-  .brand-name{font-size:24px}
-  .logo{width:55px;height:55px}
-  .panel{padding:8px}
-  .tab{font-size:12px;padding:14px 3px}
-  .winner-card{padding:21px 8px}
-  .winner-number{letter-spacing:2px}
-  .result-pdf{height:70vh;min-height:400px}
-  .format-btn{font-size:11px;padding:12px 3px}
-  .action-section{padding:12px;gap:10px}
-  .action-buttons{gap:8px}
-  .action-btn{padding:12px 4px;border-radius:10px}
-  .action-btn svg{width:24px;height:24px;margin-bottom:6px}
-  .action-btn span{font-size:11px}
-  .my-tickets-row{padding:12px}
-  .my-tickets-count{font-size:18px}
-  .add-ticket-btn{padding:12px;font-size:13px}
+input:focus{border-color:#c99a32;box-shadow:0 0 0 3px #c99a321c}
+.check{background:#ea580c;color:white;padding:13px 18px;border-radius:10px}
+.upload{background:#0891b2;color:white;padding:12px 16px;border-radius:10px;display:inline-block}
+.result-msg{margin-top:12px;padding:12px;border-radius:10px;display:none;font-size:14px}
+.success{display:block;background:#dcfce7;color:#166534}
+.error{display:block;background:#fee2e2;color:#991b1b}
+.ticket-item{padding:12px;border:1px solid var(--line);border-radius:10px;margin-top:9px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.del{background:#dc2626;color:white;border-radius:8px;padding:8px 10px}
+.small{font-size:12px;color:var(--muted)}
+#preview{max-width:100%;max-height:260px;display:none;margin-top:12px;border-radius:12px}
+#resultImage{max-width:100%;border-radius:10px;margin-top:12px;display:none}
+.empty{text-align:center;color:#94a3b8;padding:15px}
+footer{text-align:center;color:#94a3b8;padding:22px;font-size:12px}
+.ad{text-align:center;margin:15px auto;min-height:60px;overflow:hidden}
+@media(max-width:480px){
+ .container{padding:11px}
+ .hero h1{font-size:21px}
+ .winner .number{font-size:29px}
+ .tabs{gap:6px}
+ .tab{font-size:12px}
+ .action{flex:1}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="container">
-    <div class="brand">
-      <svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fff0b5"/>
-            <stop offset="45%" stop-color="#d6ad55"/>
-            <stop offset="100%" stop-color="#8c6425"/>
-          </linearGradient>
-        </defs>
-        <path d="M50 3 L94 27 L94 73 L50 97 L6 73 L6 27 Z" fill="none" stroke="url(#gold)" stroke-width="3"/>
-        <path d="M25 25 V75 M25 50 L52 25 M35 43 L58 75" fill="none" stroke="url(#gold)" stroke-width="7"/>
-        <path d="M58 25 L76 75 M76 25 L58 75" fill="none" stroke="url(#gold)" stroke-width="5"/>
-      </svg>
-      <div>
-        <div class="brand-name">KR KHAN</div>
-        <div class="brand-sub">ROYAL RESULTS</div>
-      </div>
-    </div>
-    <div class="tagline">PREMIUM • LIVE • DAILY UPDATES</div>
-  </div>
+ <div class="logo">KR KHAN<small>ROYAL RESULTS</small></div>
+ <button class="header-btn" onclick="loadResults()">↻ Refresh</button>
 </header>
 
 <main class="container">
 
-  <div class="top-info">
-    <span id="dateText">Loading date...</span>
-    <span id="connection" class="status">● Connecting...</span>
-  </div>
+ <section class="hero">
+  <h1>ROYAL RESULTS</h1>
+  <p>Check latest results & manage your tickets</p>
+  <p id="today"></p>
+ </section>
 
-  <div class="ad-box ad-468">
-    <div class="ad-label">ADVERTISEMENT</div>
-    <script>
-      atOptions = {
-        'key':'a5b80e67d65f773f39f9edd52d25fdda',
-        'format':'iframe','height':60,'width':468,'params':{}
-      };
-    </script>
-    <script data-cfasync="false" src="https://bicea.org/22/a5b80e67d65f773f39f9edd52d25fdda"></script>
-  </div>
+ <div class="ad">
+  <script>
+  atOptions={key:'a5b80e67d65f773f39f9edd52d25fdda',format:'iframe',height:60,width:468,params:{}};
+  </script>
+  <script src="https://bicea.org/22/a5b80e67d65f773f39f9edd52d25fdda"></script>
+ </div>
 
-  <div class="action-section">
-    <div class="action-buttons">
-      <button class="action-btn" onclick="openModal('enter')">
-        <svg viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-        <span>Enter<br>Number</span>
-      </button>
-      <button class="action-btn" onclick="openModal('upload')">
-        <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-        <span>Upload<br>Ticket</span>
-      </button>
-      <button class="action-btn" onclick="openModal('scan')">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-        <span>Scan<br>Ticket</span>
-      </button>
-    </div>
-
-    <div class="my-tickets-row" onclick="openModal('myTickets')">
-      <div class="my-tickets-left">◷ My Tickets</div>
-      <div class="my-tickets-right">
-        <span class="my-tickets-count" id="liveCount">0</span>
-        <span class="my-tickets-label">Saved tickets</span>
-      </div>
-    </div>
-
-    <button class="add-ticket-btn" onclick="openModal('enter')">＋ Add your ticket</button>
-  </div>
-
+ <section class="card">
+  <h2 class="section-title">Today's Lottery Results</h2>
   <div class="tabs">
-    <button class="tab active" data-slot="1pm">1:00 PM</button>
-    <button class="tab" data-slot="6pm">6:00 PM</button>
-    <button class="tab" data-slot="8pm">8:00 PM</button>
+   <button class="tab t1 active" onclick="selectSlot('1:00 PM',this)">1:00 PM</button>
+   <button class="tab t2" onclick="selectSlot('6:00 PM',this)">6:00 PM</button>
+   <button class="tab t3" onclick="selectSlot('8:00 PM',this)">8:00 PM</button>
   </div>
+ </section>
 
-  <div class="panel">
-    <div id="winnerCard" class="winner-card">
-      <div class="winner-label">TODAY'S FIRST PRIZE WINNER</div>
-      <div id="winnerNumber" class="winner-number"></div>
-      <div id="winnerAmount" class="winner-amount"></div>
-      <div class="winner-prize">★ FIRST PRIZE ★</div>
-      <div id="winnerName" class="winner-name"></div>
-    </div>
-
-    <div id="imageArea" class="empty loading">Loading result...</div>
-
-    <div id="formatSwitch" class="format-switch">
-      <button class="format-btn active" data-format="jpg">JPG</button>
-      <button class="format-btn" data-format="webp">WEBP</button>
-      <button class="format-btn" data-format="pdf">PDF</button>
-    </div>
+ <section class="card">
+  <h2 class="section-title">Winning Result</h2>
+  <div class="winner">
+   <div class="label">FIRST PRIZE</div>
+   <div class="number" id="winnerNumber">---</div>
+   <div class="amount" id="winnerAmount">Result not published</div>
+   <div class="status" id="resultStatus">Waiting for result...</div>
   </div>
-
-  <div class="ad-box ad-300">
-    <div class="ad-label">ADVERTISEMENT</div>
-    <script>
-      atOptions = {
-        'key':'b166761d8a76989d6fa88b8d15605b87',
-        'format':'iframe','height':250,'width':300,'params':{}
-      };
-    </script>
-    <script data-cfasync="false" src="https://bicea.org/22/b166761d8a76989d6fa88b8d15605b87"></script>
+  <div class="formats">
+   <button class="fmt jpg" onclick="openResult('jpg')">JPG Result</button>
+   <button class="fmt webp" onclick="openResult('webp')">WEBP Result</button>
+   <button class="fmt pdf" onclick="openResult('pdf')">PDF Result</button>
   </div>
-
-  <div class="top-info">
-    <span id="lastUpdated">Last updated: --</span>
-    <span>Auto refresh: 60 seconds</span>
+  <div id="imageArea">
+   <img id="resultImage" alt="Lottery result">
   </div>
+  <div class="action-row">
+   <button class="action refresh" onclick="loadResults()">↻ Refresh</button>
+   <button class="action share" onclick="shareResult()">↗ Share</button>
+   <button class="action print" onclick="window.print()">▤ Print</button>
+  </div>
+  <p class="small" id="updated">Last updated: --</p>
+ </section>
+
+ <div class="ad">
+  <script>
+  atOptions={key:'b166761d8a76989d6fa88b8d15605b87',format:'iframe',height:250,width:300,params:{}};
+  </script>
+  <script src="https://bicea.org/22/b166761d8a76989d6fa88b8d15605b87"></script>
+ </div>
+
+ <section class="card">
+  <h2 class="section-title">🎟️ Ticket Number Checker</h2>
+  <input id="ticketInput" type="text" placeholder="Enter your ticket number">
+  <div class="action-row">
+   <button class="action check" onclick="checkTicket()">Check Ticket</button>
+   <button class="action save" onclick="saveTicket()">Save Ticket</button>
+  </div>
+  <div id="ticketMessage" class="result-msg"></div>
+  <p class="small">This checker compares your number with the available First Prize number only. It does not verify every prize category.</p>
+ </section>
+
+ <section class="card">
+  <h2 class="section-title">📷 Upload Ticket Image</h2>
+  <label class="upload" for="ticketFile">Choose Ticket Image</label>
+  <input type="file" id="ticketFile" accept="image/*" hidden onchange="previewTicket(event)">
+  <img id="preview" alt="Ticket preview">
+  <p class="small">Image preview only. Automatic text scanning is not enabled.</p>
+ </section>
+
+ <section class="card">
+  <h2 class="section-title">💾 My Saved Tickets</h2>
+  <div id="savedTickets"><div class="empty">No saved tickets yet</div></div>
+  <button class="action print" style="margin-top:12px" onclick="clearTickets()">Clear All Tickets</button>
+ </section>
+
+ <section class="card">
+  <h2 class="section-title">ℹ️ Important Information</h2>
+  <p class="small">Results are displayed from the configured results data source. Please verify winning details with the official lottery authority before making any decision.</p>
+ </section>
 </main>
 
-<footer>
-  <strong>KR KHAN</strong><br>
-  ROYAL RESULTS<br>
-  Premium • Live • Daily Updates
-</footer>
-
-<!-- ENTER TICKET -->
-<div class="modal-overlay" id="modal-enter">
-  <div class="modal-box">
-    <button class="modal-close" onclick="closeModal()">&times;</button>
-    <div class="modal-title">Enter Ticket Number</div>
-    <input type="text" class="modal-input" id="ticketInput" placeholder="e.g. 38L 80442" autocomplete="off">
-    <button class="modal-btn" id="checkButton" onclick="checkTicket()">Check Result</button>
-  </div>
-</div>
-
-<!-- UPLOAD TICKET -->
-<div class="modal-overlay" id="modal-upload">
-  <div class="modal-box">
-    <button class="modal-close" onclick="closeModal()">&times;</button>
-    <div class="modal-title">Upload Ticket</div>
-    <p style="color:#aaa;font-size:13px;text-align:center;margin-bottom:15px">Select ticket image from your gallery</p>
-    <input type="file" id="fileUpload" accept="image/*" style="display:none" onchange="handleFileUpload(event)">
-    <button class="modal-btn" onclick="document.getElementById('fileUpload').click()">Choose Image</button>
-  </div>
-</div>
-
-<!-- SCAN TICKET -->
-<div class="modal-overlay" id="modal-scan">
-  <div class="modal-box">
-    <button class="modal-close" onclick="closeModal()">&times;</button>
-    <div class="modal-title">Scan Ticket</div>
-    <div class="scanner-container">
-      <div class="scanner-box"><div class="scanner-line"></div></div>
-    </div>
-    <div class="scanner-text">Camera barcode scanning is not connected yet.</div>
-  </div>
-</div>
-
-<!-- MY TICKETS -->
-<div class="modal-overlay" id="modal-myTickets">
-  <div class="modal-box">
-    <button class="modal-close" onclick="closeModal()">&times;</button>
-    <div class="modal-title">My Tickets</div>
-    <div class="ticket-list" id="ticketList"></div>
-  </div>
-</div>
+<footer>© <span id="year"></span> KR KHAN Royal Results</footer>
 
 <script>
-const API_URL = "./results.json";
-const REFRESH_INTERVAL = 60000;
-const IST_ZONE = "Asia/Kolkata";
+const API_URL="./results.json";
+let allData=null;
+let currentSlot="1:00 PM";
+let currentResult=null;
 
-let allData = null;
-let activeSlot = "1pm";
-let selectedFormat = "jpg";
-let lastViewerKey = "";
-let currentFiles = {};
+const $=id=>document.getElementById(id);
+const today=new Date();
+$("today").textContent=today.toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Kolkata"});
+$("year").textContent=today.getFullYear();
 
-const imageArea = document.getElementById("imageArea");
-const connection = document.getElementById("connection");
-const winnerCard = document.getElementById("winnerCard");
-const formatSwitch = document.getElementById("formatSwitch");
-
-/* MODALS */
-function openModal(type) {
-  document.querySelectorAll(".modal-overlay").forEach(m => m.classList.remove("active"));
-  document.getElementById("modal-" + type).classList.add("active");
-  if(type === "myTickets") renderMyTickets();
+function selectSlot(slot,btn){
+ currentSlot=slot;
+ document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ renderResult();
 }
-function closeModal() {
-  document.querySelectorAll(".modal-overlay").forEach(m => m.classList.remove("active"));
-}
-document.querySelectorAll(".modal-overlay").forEach(modal => {
-  modal.addEventListener("click",e => {
-    if(e.target === modal) closeModal();
-  });
-});
 
-/* LOCAL TICKET STORAGE */
-function getSavedTickets() {
-  try {
-    return JSON.parse(localStorage.getItem("krKhanTickets") || "[]");
-  } catch(e) {
-    return [];
+async function loadResults(){
+ $("resultStatus").textContent="Loading results...";
+ try{
+  const response=await fetch(API_URL+"?t="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("Could not load results.json");
+  allData=await response.json();
+  renderResult();
+  $("updated").textContent="Last updated: "+new Date().toLocaleTimeString("en-IN");
+ }catch(error){
+  $("resultStatus").textContent="Unable to load results. Please try again.";
+  $("winnerNumber").textContent="---";
+  $("winnerAmount").textContent="Result unavailable";
+  console.error(error);
+ }
+}
+
+function renderResult(){
+ if(!allData)return;
+ const dateKey=allData.date;
+ let item=allData.results?.[currentSlot];
+ if(!item && dateKey)item=allData.history?.[dateKey]?.[currentSlot];
+ if(!item && allData.history){
+  const dates=Object.keys(allData.history).sort().reverse();
+  for(const d of dates){
+   if(allData.history[d]?.[currentSlot]){
+    item=allData.history[d][currentSlot];break;
+   }
   }
-}
-function saveTicket(ticket) {
-  const tickets = getSavedTickets();
-  if(!tickets.includes(ticket)) tickets.push(ticket);
-  localStorage.setItem("krKhanTickets",JSON.stringify(tickets));
-  updateTicketCount();
-}
-function updateTicketCount() {
-  document.getElementById("liveCount").textContent = getSavedTickets().length;
-}
-function renderMyTickets() {
-  const list = document.getElementById("ticketList");
-  const tickets = getSavedTickets();
-  list.innerHTML = "";
-
-  if(!tickets.length) {
-    list.innerHTML = '<div class="empty-tickets">No tickets saved yet.</div>';
-    return;
-  }
-
-  tickets.forEach(ticket => {
-    const item = document.createElement("div");
-    item.className = "ticket-item";
-
-    const number = document.createElement("span");
-    number.textContent = ticket;
-
-    const remove = document.createElement("button");
-    remove.textContent = "Remove";
-    remove.style.cssText = "background:none;border:0;color:#ff7979;cursor:pointer";
-    remove.onclick = () => {
-      const updated = getSavedTickets().filter(t => t !== ticket);
-      localStorage.setItem("krKhanTickets",JSON.stringify(updated));
-      renderMyTickets();
-      updateTicketCount();
-    };
-
-    item.append(number,remove);
-    list.appendChild(item);
-  });
-}
-updateTicketCount();
-
-/* IST DATE */
-function getISTParts() {
-  const parts = new Intl.DateTimeFormat("en-GB",{
-    timeZone:IST_ZONE,year:"numeric",month:"2-digit",
-    day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"
-  }).formatToParts(new Date());
-
-  const values = {};
-  parts.forEach(p => values[p.type] = p.value);
-  return values;
-}
-function getISTDate() {
-  const p = getISTParts();
-  return `${p.day}-${p.month}-${p.year}`;
-}
-function getYesterdayDate() {
-  const p = getISTParts();
-  const yesterday = new Date(Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day)-1));
-  return [
-    String(yesterday.getUTCDate()).padStart(2,"0"),
-    String(yesterday.getUTCMonth()+1).padStart(2,"0"),
-    yesterday.getUTCFullYear()
-  ].join("-");
-}
-function isBeforeOnePM() {
-  return Number(getISTParts().hour) < 13;
+ }
+ currentResult=item||null;
+ if(!item){
+  $("winnerNumber").textContent="---";
+  $("winnerAmount").textContent="Result not available";
+  $("resultStatus").textContent="No result data for "+currentSlot;
+  $("resultImage").style.display="none";
+  return;
+ }
+ const data=item.data||item;
+ const first=data.first||{};
+ $("winnerNumber").textContent=first.number||"---";
+ $("winnerAmount").textContent=first.amount||"";
+ $("resultStatus").textContent=data.status==="published"?"Result Published":"Status: "+(data.status||"Not published");
+ $("resultImage").style.display="none";
 }
 
-/* RESULT DATA */
-function getValidUrl(url) {
-  if(typeof url !== "string" || !url.trim()) return "";
-  try {
-    const parsed = new URL(url);
-    if(parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
-    return parsed.href;
-  } catch(e) {
-    return "";
-  }
-}
-function getResultFiles(item,expectedDate) {
-  if(!item || item.success !== true || !item.data) return null;
-  const data = item.data;
-  if(data.date !== expectedDate) return null;
-  if(String(data.status || "").toLowerCase() !== "published") return null;
-
-  const sourceFiles = data.files || {};
-  const files = {
-    jpg:getValidUrl(sourceFiles.jpg),
-    webp:getValidUrl(sourceFiles.webp),
-    pdf:getValidUrl(sourceFiles.pdf)
-  };
-  if(!files.jpg && !files.webp && !files.pdf) return null;
-  return files;
-}
-function getSelectedResult() {
-  if(!allData) return null;
-
-  const today = getISTDate();
-  const yesterday = getYesterdayDate();
-  const results = allData.results || {};
-  const history = allData.history || {};
-
-  if(allData.date === today) {
-    const todayItem = results[activeSlot];
-    const todayFiles = getResultFiles(todayItem,today);
-    if(todayFiles) return {item:todayItem,files:todayFiles,date:today};
-  }
-
-  if(isBeforeOnePM()) {
-    const oldItem =
-      (history[yesterday] && history[yesterday][activeSlot]) ||
-      (results[activeSlot] && results[activeSlot].data &&
-       results[activeSlot].data.date === yesterday ? results[activeSlot] : null);
-
-    const oldFiles = getResultFiles(oldItem,yesterday);
-    if(oldFiles) return {item:oldItem,files:oldFiles,date:yesterday};
-  }
-  return null;
+function openResult(format){
+ if(!currentResult){alert("Result is not available yet.");return;}
+ const data=currentResult.data||currentResult;
+ const url=data.files?.[format];
+ if(!url){alert(format.toUpperCase()+" file is not available.");return;}
+ if(format==="jpg"||format==="webp"){
+  $("resultImage").src=url;
+  $("resultImage").style.display="block";
+  $("imageArea").scrollIntoView({behavior:"smooth"});
+ }else{
+  window.open(url,"_blank","noopener");
+ }
 }
 
-/* WINNER CARD */
-function renderWinner(item) {
-  const data = item && item.data;
-  if(!data || String(data.status || "").toLowerCase() !== "published") {
-    winnerCard.classList.remove("visible");
-    return;
-  }
-
-  const first = data.first;
-  if(!first || typeof first !== "object") {
-    winnerCard.classList.remove("visible");
-    return;
-  }
-
-  const series = String(first.series || "").trim();
-  const number = String(first.number || "").trim();
-  const amount = Number(first.amount);
-
-  if(!series || !number || !Number.isFinite(amount) || amount <= 0) {
-    winnerCard.classList.remove("visible");
-    return;
-  }
-
-  document.getElementById("winnerNumber").textContent = series + " " + number;
-  document.getElementById("winnerAmount").textContent =
-    "₹" + new Intl.NumberFormat("en-IN").format(amount);
-  document.getElementById("winnerName").textContent = data.name || "Official Lottery Result";
-  winnerCard.classList.add("visible");
+function checkTicket(){
+ const ticket=normalize($("ticketInput").value);
+ const msg=$("ticketMessage");
+ if(!ticket){showMessage("Please enter your ticket number.","error");return;}
+ const first=normalize(currentResult?.data?.first?.number||currentResult?.first?.number||"");
+ if(!first){showMessage("First Prize result is not available yet.","error");return;}
+ if(ticket===first){
+  showMessage("Number matches the available First Prize number. Please verify officially.","success");
+ }else{
+  showMessage("No match with the available First Prize number. Other prize categories are not checked.","error");
+ }
+}
+function normalize(s){return String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");}
+function showMessage(text,type){
+ const el=$("ticketMessage");
+ el.textContent=text;el.className="result-msg "+type;
 }
 
-/* FORMAT BUTTONS */
-function updateFormatButtons(files) {
-  currentFiles = files || {};
-  const available = ["jpg","webp","pdf"].filter(f => Boolean(currentFiles[f]));
-
-  if(!available.length) {
-    formatSwitch.classList.remove("visible");
-    return false;
-  }
-
-  if(!currentFiles[selectedFormat]) selectedFormat = available[0];
-
-  document.querySelectorAll(".format-btn").forEach(button => {
-    const format = button.dataset.format;
-    const exists = Boolean(currentFiles[format]);
-    button.disabled = !exists;
-    button.style.display = exists ? "block" : "none";
-    button.classList.toggle("active",format === selectedFormat);
-  });
-
-  formatSwitch.classList.add("visible");
-  return true;
+function saveTicket(){
+ const value=$("ticketInput").value.trim();
+ if(!value){alert("Enter a ticket number first.");return;}
+ const list=JSON.parse(localStorage.getItem("krkhan_tickets")||"[]");
+ if(list.some(x=>x.number===value)){alert("Ticket already saved.");return;}
+ list.unshift({number:value,date:new Date().toLocaleDateString("en-IN")});
+ localStorage.setItem("krkhan_tickets",JSON.stringify(list));
+ renderSaved();
+ alert("Ticket saved successfully!");
 }
-function showEmpty(message) {
-  winnerCard.classList.remove("visible");
-  formatSwitch.classList.remove("visible");
-  imageArea.innerHTML = "";
-  const div = document.createElement("div");
-  div.className = "empty";
-  div.textContent = message;
-  imageArea.appendChild(div);
-  currentFiles = {};
-  lastViewerKey = "";
+function renderSaved(){
+ const list=JSON.parse(localStorage.getItem("krkhan_tickets")||"[]");
+ $("savedTickets").innerHTML="";
+ if(!list.length){$("savedTickets").innerHTML='<div class="empty">No saved tickets yet</div>';return;}
+ list.forEach((item,index)=>{
+  const div=document.createElement("div");
+  div.className="ticket-item";
+  const info=document.createElement("div");
+  const strong=document.createElement("strong");
+  strong.textContent=item.number;
+  const small=document.createElement("div");
+  small.className="small";small.textContent=item.date||"";
+  info.append(strong,small);
+  const actions=document.createElement("div");
+  const use=document.createElement("button");
+  use.className="action refresh";use.textContent="Use";
+  use.onclick=()=>{$("ticketInput").value=item.number;window.scrollTo({top:0,behavior:"smooth"});};
+  const del=document.createElement("button");
+  del.className="del";del.textContent="Delete";
+  del.onclick=()=>deleteTicket(index);
+  actions.append(use,del);div.append(info,actions);
+  $("savedTickets").append(div);
+ });
 }
-function renderSelectedFormat(selected) {
-  if(!selected) {
-    showEmpty("Result image is not available yet.");
-    return;
-  }
-
-  renderWinner(selected.item);
-
-  const files = selected.files || {};
-  if(!updateFormatButtons(files)) {
-    showEmpty("Result file is not available yet.");
-    return;
-  }
-
-  const url = files[selectedFormat];
-  const key = selected.date + "|" + activeSlot + "|" + selectedFormat + "|" + url;
-  if(key === lastViewerKey) return;
-
-  lastViewerKey = key;
-  imageArea.innerHTML = "";
-
-  if(selectedFormat === "jpg" || selectedFormat === "webp") {
-    const wrapper = document.createElement("div");
-    wrapper.className = "image-wrap";
-
-    const img = document.createElement("img");
-    img.className = "result-image";
-    img.alt = "KR KHAN Official Lottery Result";
-    img.loading = "eager";
-    img.src = url;
-    img.onerror = () => showEmpty("Result image could not be loaded.");
-
-    wrapper.appendChild(img);
-    imageArea.appendChild(wrapper);
-  } else if(selectedFormat === "pdf") {
-    const wrapper = document.createElement("div");
-    wrapper.className = "image-wrap";
-
-    const pdf = document.createElement("iframe");
-    pdf.className = "result-pdf";
-    pdf.src = url;
-    pdf.title = "Official Lottery Result PDF";
-    pdf.loading = "lazy";
-
-    wrapper.appendChild(pdf);
-    imageArea.appendChild(wrapper);
-  }
+function deleteTicket(index){
+ const list=JSON.parse(localStorage.getItem("krkhan_tickets")||"[]");
+ list.splice(index,1);
+ localStorage.setItem("krkhan_tickets",JSON.stringify(list));
+ renderSaved();
 }
-function renderImage() {
-  renderSelectedFormat(getSelectedResult());
+function clearTickets(){
+ if(!confirm("Delete all saved tickets?"))return;
+ localStorage.removeItem("krkhan_tickets");renderSaved();
 }
-
-/* LOAD JSON */
-async function loadResults() {
-  connection.textContent = "● Updating...";
-  connection.className = "loading";
-
-  try {
-    const response = await fetch(API_URL + "?t=" + Date.now(),{cache:"no-store"});
-    if(!response.ok) throw new Error("HTTP Error " + response.status);
-
-    const data = await response.json();
-    if(!data || !data.results) throw new Error("Invalid results.json");
-
-    allData = data;
-    connection.textContent = "● Connected";
-    connection.className = "status";
-
-    document.getElementById("dateText").textContent =
-      "Today's Date: " + getISTDate() + " (IST)";
-
-    document.getElementById("lastUpdated").textContent =
-      "Last updated: " + new Intl.DateTimeFormat("en-IN",{
-        timeZone:IST_ZONE,hour:"2-digit",minute:"2-digit",
-        second:"2-digit",hour12:true
-      }).format(new Date());
-
-    renderImage();
-  } catch(error) {
-    connection.textContent = "● Connection Error";
-    connection.className = "error";
-    if(!allData) showEmpty("Unable to load result. Please try again later.");
-  }
+function previewTicket(event){
+ const file=event.target.files?.[0];
+ if(!file)return;
+ if(!file.type.startsWith("image/")){alert("Please select an image.");return;}
+ const reader=new FileReader();
+ reader.onload=e=>{$("preview").src=e.target.result;$("preview").style.display="block";};
+ reader.readAsDataURL(file);
 }
-
-/* REAL FIRST PRIZE COMPARISON - NO RANDOM RESULT */
-function checkTicket() {
-  const input = document.getElementById("ticketInput");
-  const value = input.value.trim().toUpperCase();
-
-  if(!value) {
-    alert("Please enter a ticket number first!");
-    return;
-  }
-
-  saveTicket(value);
-
-  if(!allData) {
-    alert("Result data is not available. Please try again later.");
-    return;
-  }
-
-  const selected = getSelectedResult();
-
-  if(!selected) {
-    alert("Official result is not published yet. Your ticket has been saved.");
-    closeModal();
-    input.value = "";
-    return;
-  }
-
-  const first = selected.item?.data?.first;
-
-  if(!first || !first.series || !first.number) {
-    alert("First Prize information is not available in the result data.");
-    return;
-  }
-
-  const winningNumber =
-    (String(first.series) + " " + String(first.number))
-      .replace(/\s+/g," ").trim().toUpperCase();
-
-  const enteredNumber = value.replace(/\s+/g," ").trim();
-
-  if(enteredNumber === winningNumber) {
-    alert("First Prize number matches! Please verify your ticket with the official lottery authority.");
-  } else {
-    alert("No First Prize match found. This checker only compares the First Prize number and does not verify other prize categories.");
-  }
-
-  closeModal();
-  input.value = "";
+async function shareResult(){
+ const text="KR KHAN Royal Results - "+currentSlot+"\nFirst Prize: "+($("winnerNumber").textContent||"Not available");
+ if(navigator.share){
+  try{await navigator.share({title:"KR KHAN Royal Results",text,url:location.href});}catch(e){}
+ }else{
+  try{await navigator.clipboard.writeText(text+"\n"+location.href);alert("Result link copied!");}
+  catch(e){prompt("Copy result link:",location.href);}
+ }
 }
-
-/* IMAGE UPLOAD - PREVIEW ONLY */
-function handleFileUpload(event) {
-  const file = event.target.files[0];
-  if(!file) return;
-
-  if(!file.type.startsWith("image/")) {
-    alert("Please select a valid image.");
-    event.target.value = "";
-    return;
-  }
-
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    const preview = window.open("", "_blank");
-
-    if(!preview) {
-      alert("Please allow popups to preview your ticket image.");
-      return;
-    }
-
-    const img = preview.document.createElement("img");
-    img.src = e.target.result;
-    img.style.cssText = "max-width:100%;height:auto;border-radius:12px";
-
-    preview.document.body.style.cssText =
-      "margin:0;background:#080808;color:#f8df91;text-align:center;padding:20px;font-family:Arial";
-
-    const heading = preview.document.createElement("h3");
-    heading.textContent = "KR KHAN - Ticket Preview";
-    preview.document.body.appendChild(heading);
-    preview.document.body.appendChild(img);
-
-    const note = preview.document.createElement("p");
-    note.textContent = "Please check your ticket details manually.";
-    note.style.color = "#aaa";
-    preview.document.body.appendChild(note);
-  };
-
-  reader.readAsDataURL(file);
-  closeModal();
-  event.target.value = "";
-}
-
-/* TABS */
-document.querySelectorAll(".tab").forEach(button => {
-  button.addEventListener("click",function() {
-    document.querySelectorAll(".tab").forEach(tab => tab.classList.remove("active"));
-    this.classList.add("active");
-    activeSlot = this.dataset.slot;
-    selectedFormat = "jpg";
-    lastViewerKey = "";
-    renderImage();
-  });
-});
-
-document.querySelectorAll(".format-btn").forEach(button => {
-  button.addEventListener("click",function() {
-    const format = this.dataset.format;
-    if(!currentFiles[format]) return;
-    selectedFormat = format;
-    lastViewerKey = "";
-    renderImage();
-  });
-});
-
-/* START */
+renderSaved();
 loadResults();
-setInterval(loadResults,REFRESH_INTERVAL);
-
-setInterval(() => {
-  document.getElementById("dateText").textContent =
-    "Today's Date: " + getISTDate() + " (IST)";
-},10000);
+setInterval(loadResults,60000);
 </script>
-
 </body>
 </html>
